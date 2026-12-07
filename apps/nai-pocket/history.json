@@ -2,6 +2,18 @@
   {
     "app": "nai-pocket",
     "packageName": "com.example.novelaiaccount.r",
+    "versionCode": 103,
+    "versionName": "0.11.51(R)",
+    "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.51R/NAI-Pocket-0.11.51R.apk",
+    "sha256": "908763812cd62d4aa7b229875b06f7c2591f5215334628fda296418fb3464f1b",
+    "size": 5427442,
+    "minSdk": 23,
+    "publishedAt": "2026-12-07T06:03:18Z",
+    "notes": "MV Storyboard에서 보낸 컷을 현재 생성 설정과 함께 프롬프트 세트로 받습니다. 생성은 세트에서 직접 시작합니다."
+  },
+  {
+    "app": "nai-pocket",
+    "packageName": "com.example.novelaiaccount.r",
     "versionCode": 102,
     "versionName": "0.11.50(R)",
     "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.50R/NAI-Pocket-0.11.50R.apk",
