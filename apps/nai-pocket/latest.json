@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 104,
-  "versionName": "0.11.52(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.52R/NAI-Pocket-0.11.52R.apk",
-  "sha256": "fe74576e4aa0b05ae46f1729455a12fea6685e15684495565a89b111d15cc216",
+  "versionCode": 105,
+  "versionName": "0.11.53(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.53R/NAI-Pocket-0.11.53R.apk",
+  "sha256": "785ce833601ddd0d3b97b1bd4b12fdcd409e2a54d302559b2214129b7d978851",
   "size": 5427442,
   "minSdk": 23,
-  "publishedAt": "2026-12-07T06:35:10Z",
-  "notes": "스토리보드의 컷별 캐릭터를 C1, C2, C3 순서로 가져옵니다. 메인 프롬프트는 유지하고 해당 컷에서 작성한 캐릭터만 세트에 사용합니다."
+  "publishedAt": "2026-12-08T18:11:03Z",
+  "notes": "프롬프트 세트 상단에 ‘전체 삭제’ 버튼을 추가했습니다. 세트 개수를 확인한 뒤 모든 번호의 프롬프트를 한 번에 비웁니다. 생성 결과와 갤러리 이미지는 유지하며, 연속 생성 중에는 삭제할 수 없습니다."
 }
