@@ -2,6 +2,18 @@
   {
     "app": "nai-pocket",
     "packageName": "com.example.novelaiaccount.r",
+    "versionCode": 106,
+    "versionName": "0.11.54(R)",
+    "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.54R/NAI-Pocket-0.11.54R.apk",
+    "sha256": "1e35664806fb34515be111a9efe178f365b3440c2ca38e521d829dafc4ada139",
+    "size": 5427442,
+    "minSdk": 23,
+    "publishedAt": "2026-12-10T00:45:48Z",
+    "notes": "랜덤 데이터 관리에서 기본 제공·기본 2 그룹에도 태그를 직접 추가할 수 있게 수정했습니다. 기존 저장 구조를 사용하며, 중복 등록을 방지하고 추가 후 마지막 페이지 및 그룹 개수를 갱신합니다."
+  },
+  {
+    "app": "nai-pocket",
+    "packageName": "com.example.novelaiaccount.r",
     "versionCode": 105,
     "versionName": "0.11.53(R)",
     "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.53R/NAI-Pocket-0.11.53R.apk",
