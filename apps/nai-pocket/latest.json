@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 106,
-  "versionName": "0.11.54(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.54R/NAI-Pocket-0.11.54R.apk",
-  "sha256": "1e35664806fb34515be111a9efe178f365b3440c2ca38e521d829dafc4ada139",
-  "size": 5427442,
+  "versionCode": 107,
+  "versionName": "0.11.55(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.55R/NAI-Pocket-0.11.55R.apk",
+  "sha256": "ac0792c74a2ede89e4089d4ad60f4e429661a2b43705b24b4bc9fe6fd66b3a60",
+  "size": 5431538,
   "minSdk": 23,
-  "publishedAt": "2026-12-10T00:45:48Z",
-  "notes": "랜덤 데이터 관리에서 기본 제공·기본 2 그룹에도 태그를 직접 추가할 수 있게 수정했습니다. 기존 저장 구조를 사용하며, 중복 등록을 방지하고 추가 후 마지막 페이지 및 그룹 개수를 갱신합니다."
+  "publishedAt": "2026-12-13T05:44:47Z",
+  "notes": "캐릭터 추가·수정 시 작품명 입력칸 옆의 ‘선택’에서 기존 작품명을 검색해 넣을 수 있습니다. 랜덤 사용 여부와 관계없이 기본 제공·기본 2·사용자 그룹의 작품명을 중복 없이 표시하며, 새 작품명은 직접 입력할 수 있습니다. 작품별 맨 위·위·아래 이동 버튼으로 순서를 정하고 앱 재실행 후에도 유지할 수 있습니다."
 }
