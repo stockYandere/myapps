@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 108,
-  "versionName": "0.11.56(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.56R/NAI-Pocket-0.11.56R.apk",
-  "sha256": "c75f3a1c00e4bbbf868a88e93e6795142041e73719ed469b8cc8817276b065f7",
+  "versionCode": 109,
+  "versionName": "0.11.57(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.57R/NAI-Pocket-0.11.57R.apk",
+  "sha256": "f9b3418f9f15acf2845ae882354e89531d430f19baa21cbbf79fda5b865ea84a",
   "size": 5439800,
   "minSdk": 23,
-  "publishedAt": "2026-12-16T18:02:37Z",
-  "notes": "한글 의상 도감 90종을 추가했습니다. 프롬프트에 ㄱ, ㅁㅂㅅㄴ, 메이드처럼 입력하고 후보를 누르면 영어 태그가 들어갑니다. 같은 칸에서 다시 고르면 이전 도감 의상만 교체합니다. 직접 수정한 묶음은 보존합니다.\n\n2번 화면의 랜덤 분류 설정에서 캐릭터마다 코스프레를 켤 수 있습니다. 자동생성 시 작품 필터와 그룹 선택을 유지하며 뽑은 캐릭터에 (cosplay)를 붙입니다. 일반 랜덤 의상은 잠시 제외하고 모드를 끄면 기존 선택과 순차 설정을 다시 사용합니다."
+  "publishedAt": "2026-12-16T18:14:51Z",
+  "notes": "랜덤 데이터 관리의 의상에 ‘한글 의상 도감’ 90종을 한 그룹으로 추가했습니다. 기존 그룹 선택은 유지하고 도감은 기본으로 켜집니다. 도감만 선택하면 90개 콘셉트 중 하나의 영어 태그 묶음이 들어갑니다. 순차 생성과 한글 이름·초성 검색도 지원합니다. 코스프레를 켠 캐릭터는 기존처럼 랜덤 의상을 잠시 제외합니다."
 }
