@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 109,
-  "versionName": "0.11.57(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.57R/NAI-Pocket-0.11.57R.apk",
-  "sha256": "f9b3418f9f15acf2845ae882354e89531d430f19baa21cbbf79fda5b865ea84a",
-  "size": 5439800,
+  "versionCode": 110,
+  "versionName": "0.11.58(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.58R/NAI-Pocket-0.11.58R.apk",
+  "sha256": "fcf6a3b765f6f093d74829037aedb99d425e7fb5e4debd37e9831ecb9fed12bd",
+  "size": 5444034,
   "minSdk": 23,
-  "publishedAt": "2026-12-16T18:14:51Z",
-  "notes": "랜덤 데이터 관리의 의상에 ‘한글 의상 도감’ 90종을 한 그룹으로 추가했습니다. 기존 그룹 선택은 유지하고 도감은 기본으로 켜집니다. 도감만 선택하면 90개 콘셉트 중 하나의 영어 태그 묶음이 들어갑니다. 순차 생성과 한글 이름·초성 검색도 지원합니다. 코스프레를 켠 캐릭터는 기존처럼 랜덤 의상을 잠시 제외합니다."
+  "publishedAt": "2026-12-16T18:29:37Z",
+  "notes": "4번 → 랜덤 데이터 관리 → 행동에 ‘캐릭터 포즈’ 80종을 추가했습니다. 기존 설정은 유지되며 새 그룹은 직접 체크해 사용할 수 있습니다. 한글 이름·초성·영어 태그로 검색할 수 있습니다. 72종은 단일 태그이고 8종은 두 태그가 함께 들어갑니다."
 }
