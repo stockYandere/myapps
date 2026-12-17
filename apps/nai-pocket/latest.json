@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 111,
-  "versionName": "0.11.59(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.59R/NAI-Pocket-0.11.59R.apk",
-  "sha256": "af666fe81e7b8a8ceb129c65335b7e5adcb54a16770441c03b05b2cea9ad6209",
-  "size": 5452296,
+  "versionCode": 112,
+  "versionName": "0.11.60(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.60R/NAI-Pocket-0.11.60R.apk",
+  "sha256": "71175ad2dd7cfd7d771e71e45adcff861fe23a7fbf4f8ce2a44c22f1f9fab68c",
+  "size": 5456462,
   "minSdk": 23,
-  "publishedAt": "2026-12-16T21:47:07Z",
-  "notes": "한글 의상 도감에 70종을 더해 총 160종으로 늘렸습니다. 기존 도감의 사용 설정과 편집 내용은 유지됩니다.\n\n4번 → 랜덤 데이터 관리에서 구도 ‘인물 구도와 연출’ 40종, 장소 ‘이야기가 있는 장소’ 60종, 감정 ‘캐릭터 표정’ 48종, 날씨 ‘날씨와 하늘빛’ 40종을 직접 켤 수 있습니다. 새 그룹은 처음에는 꺼져 있습니다. 각 목록에서 한글·초성·영어 태그로 검색할 수 있습니다."
+  "publishedAt": "2026-12-17T11:19:17Z",
+  "notes": "한글 의상 도감 160종 중 갑옷·전투복·장비 위주 의상 56종을 발레코어, 리본 코케트, 어깨트임 원피스, 요가복 등으로 교체하고 7종의 태그를 다듬었습니다. 배구 선수는 몸에 맞는 상의와 짧은 반바지, 테니스 선수는 민소매와 플리츠 스커트를 사용합니다. 기본 제공과 의상 코디 모음에서도 갑옷과 사이클 등 장비 위주 항목을 교체했습니다.\n\n기존 프롬프트는 자동으로 바뀌지 않습니다. 도감에서 넣은 예전 의상이 그대로 남아 있다면 같은 칸에서 새 의상을 고를 때 교체됩니다. 직접 수정한 의상은 유지됩니다."
 }
