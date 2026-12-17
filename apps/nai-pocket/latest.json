@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 113,
-  "versionName": "0.11.61(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.61R/NAI-Pocket-0.11.61R.apk",
-  "sha256": "80dba8ee0f633b548c6bd4ad13562c8b20b472fd4d63153b58490cbb4aadd7b8",
-  "size": 5456462,
+  "versionCode": 114,
+  "versionName": "0.11.62(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.62R/NAI-Pocket-0.11.62R.apk",
+  "sha256": "10e5627bbcfc591141508e9988399032ab95a17431e0b19a509ffc95fcee4200",
+  "size": 5493326,
   "minSdk": 23,
-  "publishedAt": "2026-12-17T21:06:25Z",
-  "notes": "‘이전 그림’에서 크게 연 그림을 한 번 누르면 캐릭터와 메인 프롬프트를 확인할 수 있습니다. ‘재사용’에서 프롬프트만 적용하거나 생성 설정까지 함께 적용할 수 있고, 원하면 해당 그림의 시드도 고정할 수 있습니다.\n\n취소하거나 뒤로 가면 보던 그림으로 돌아갈 수 있습니다. 프롬프트가 저장되지 않은 그림에는 안내가 표시되며 재사용은 비활성화됩니다."
+  "publishedAt": "2026-12-17T21:15:27Z",
+  "notes": "‘이전 그림’에서 ‘캐릭터별 보기’를 열거나 큰 그림 위의 캐릭터 이름을 누르면 같은 이름 태그를 쓴 그림을 모아 볼 수 있습니다. 의상과 포즈, 캐릭터 칸의 순서가 달라도 검색됩니다.\n\n작은 그림을 길게 누른 뒤 드래그하거나 다른 그림을 눌러 여러 장을 고를 수 있습니다. 페이지를 넘겨도 선택은 유지되며 ‘이 페이지 선택’도 지원합니다.\n\n캐릭터 필터를 사용 중이면 ‘결과 모두 지우기’로 해당 그림만 지울 수 있습니다. 필터를 해제하면 ‘모두 지우기’로 기록소를 비울 수 있습니다. 삭제 전 장수를 확인하며, 갤러리에 따로 저장한 파일은 유지됩니다."
 }
