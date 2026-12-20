@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 114,
-  "versionName": "0.11.62(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.62R/NAI-Pocket-0.11.62R.apk",
-  "sha256": "10e5627bbcfc591141508e9988399032ab95a17431e0b19a509ffc95fcee4200",
+  "versionCode": 115,
+  "versionName": "0.11.63(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.63R/NAI-Pocket-0.11.63R.apk",
+  "sha256": "a7e30a8ad3884d1a890fa43c01741ee3884f52aea09df2873008a50709b8d8dc",
   "size": 5493326,
   "minSdk": 23,
-  "publishedAt": "2026-12-17T21:15:27Z",
-  "notes": "‘이전 그림’에서 ‘캐릭터별 보기’를 열거나 큰 그림 위의 캐릭터 이름을 누르면 같은 이름 태그를 쓴 그림을 모아 볼 수 있습니다. 의상과 포즈, 캐릭터 칸의 순서가 달라도 검색됩니다.\n\n작은 그림을 길게 누른 뒤 드래그하거나 다른 그림을 눌러 여러 장을 고를 수 있습니다. 페이지를 넘겨도 선택은 유지되며 ‘이 페이지 선택’도 지원합니다.\n\n캐릭터 필터를 사용 중이면 ‘결과 모두 지우기’로 해당 그림만 지울 수 있습니다. 필터를 해제하면 ‘모두 지우기’로 기록소를 비울 수 있습니다. 삭제 전 장수를 확인하며, 갤러리에 따로 저장한 파일은 유지됩니다."
+  "publishedAt": "2026-12-20T21:25:49Z",
+  "notes": "버튼, 캐릭터 이름, 그림, 읽기 전용 미리보기 등을 길게 눌러도 화면의 글자가 선택되거나 복사·전체 선택 메뉴가 뜨지 않도록 했습니다.\n\n프롬프트와 검색어 등 직접 입력하는 칸에서는 선택·복사·붙여넣기를 그대로 사용할 수 있습니다. 선택한 문구의 랜덤 목록 추가는 프롬프트 편집 칸에서 사용할 수 있습니다. 이전 그림을 길게 눌러 여러 장을 고르는 기능도 유지됩니다."
 }
