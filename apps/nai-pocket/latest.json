@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 120,
-  "versionName": "0.11.67(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.67R/NAI-Pocket-0.11.67R.apk",
-  "sha256": "13efaa07cd7b39d8c59d8152169731f9828e4e4a3ace156556c4e6c6fd3e30f4",
-  "size": 5522194,
+  "versionCode": 121,
+  "versionName": "0.11.68(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.68R/NAI-Pocket-0.11.68R.apk",
+  "sha256": "0a8ddd8430a3d255e57a00c949e9fbdd924478f1029c27e58683fc9b09b56904",
+  "size": 5526353,
   "minSdk": 23,
-  "publishedAt": "2026-12-21T14:30:42Z",
-  "notes": "2인 모드 기본 패키지 400개를 백합·로맨스 장면으로 다시 구성했습니다. 두 신부의 결혼식, 관람차 고백, 붉은 실, 이어폰을 나눠 듣는 순간 등 80개 배경에서 각기 다른 다섯 장면을 만날 수 있습니다.\n\n기본 패키지는 메인에 yuri와 장면을 한 번만 추가합니다. 2girls는 직접 입력해 주세요. 261개는 source#와 target#을 짝지었고, 139개는 양쪽에 mutual#을 사용합니다. 행동과 표정은 역할을 따라 바뀝니다.\n\n직접 편집한 내용과 내 패키지는 유지됩니다. 즐겨찾기와 분류 선택은 기존 위치를 유지하며, 편집하지 않은 기본 항목은 새 장면으로 바뀝니다."
+  "publishedAt": "2026-12-21T15:19:08Z",
+  "notes": "2인 설정(⋯)의 ‘조합별 비율 · 자동생성’에서 인물 조합을 순서대로 등록하고 총 장수와 비율을 입력하세요. 숫자의 합이 100이 아니어도 등록한 조합끼리 환산하며, 실제 장수를 미리 볼 수 있어요. 0으로 둔 조합은 건너뜁니다. 비율 설정을 적용할 때 무한 반복은 해제됩니다.\n\n자동생성 중 ⋯을 누르면 이미 전송한 그림은 그대로 두고 남은 그림의 조합과 비율을 바꿀 수 있습니다. 오류로 재시도한 요청은 성공한 한 장으로만 셉니다. 일반 생성의 두 사람 고정은 별도로 유지됩니다.\n\n시선, 소맷자락, 손끝, 그림자와 반사로 마음을 암시하는 장면을 늘렸습니다. 기본 400개 중 입술 키스는 8개이며 전체 기본 모음에서는 50장마다 한 번 배정합니다. 직접 만든 장면과 즐겨찾기 전용 추첨은 별도입니다."
 }
