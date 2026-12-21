@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 119,
-  "versionName": "0.11.66(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.66R/NAI-Pocket-0.11.66R.apk",
-  "sha256": "a4811bb8a50308c7e042fb8418d72548afe63b30b22c47cf8c36ee63b098231e",
+  "versionCode": 120,
+  "versionName": "0.11.67(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.67R/NAI-Pocket-0.11.67R.apk",
+  "sha256": "13efaa07cd7b39d8c59d8152169731f9828e4e4a3ace156556c4e6c6fd3e30f4",
   "size": 5522194,
   "minSdk": 23,
-  "publishedAt": "2026-12-21T13:49:20Z",
-  "notes": "2인 모드에서 공통 장소·소품·시간·구도는 메인 긍정 입력칸에 한 번만 들어갑니다. 다음 생성 때는 자동으로 넣은 태그만 교체하고, 모드를 끄면 해당 태그를 지웁니다. 직접 쓴 태그와 메인 부정은 그대로 유지합니다. 2girls는 직접 입력해 주세요.\n\n400개 기본 패키지 중 128개에 역할별 행동 태그를 적용했습니다. 한 사람이 행동하고 다른 사람이 받는 장면은 source#와 target#을, 서로 같은 행동을 하는 장면은 mutual#을 사용합니다. 역할이 바뀌면 태그도 함께 이동합니다. 패키지 편집 화면에 예시를 추가했습니다."
+  "publishedAt": "2026-12-21T14:30:42Z",
+  "notes": "2인 모드 기본 패키지 400개를 백합·로맨스 장면으로 다시 구성했습니다. 두 신부의 결혼식, 관람차 고백, 붉은 실, 이어폰을 나눠 듣는 순간 등 80개 배경에서 각기 다른 다섯 장면을 만날 수 있습니다.\n\n기본 패키지는 메인에 yuri와 장면을 한 번만 추가합니다. 2girls는 직접 입력해 주세요. 261개는 source#와 target#을 짝지었고, 139개는 양쪽에 mutual#을 사용합니다. 행동과 표정은 역할을 따라 바뀝니다.\n\n직접 편집한 내용과 내 패키지는 유지됩니다. 즐겨찾기와 분류 선택은 기존 위치를 유지하며, 편집하지 않은 기본 항목은 새 장면으로 바뀝니다."
 }
