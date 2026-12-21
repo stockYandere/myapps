@@ -2,6 +2,18 @@
   {
     "app": "nai-pocket",
     "packageName": "com.example.novelaiaccount.r",
+    "versionCode": 118,
+    "versionName": "0.11.65(R)",
+    "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.65R/NAI-Pocket-0.11.65R.apk",
+    "sha256": "032e6bb0d100a36fc77aed292726b31b19c3528d93fe09c5f2599e79245ca2a5",
+    "size": 5522194,
+    "minSdk": 23,
+    "publishedAt": "2026-12-21T13:27:17Z",
+    "notes": "2인 모드에서 생성하거나 자동생성할 때마다 C1과 C2 고정 프롬프트에 각 인물의 이름, alternate costume, 의상, 행동과 공통 장면이 들어갑니다. 캐릭터 탭에서 실제로 전송하는 두 칸을 확인할 수 있습니다. 메인은 그대로 유지하며 2girls는 직접 입력해 주세요.\n\n결과와 이전 그림에서 캐릭터별 프롬프트를 따로 표시합니다. ‘2명 따로 추가’를 누르면 두 사람을 각각 새 칸에 추가합니다. 2인 모드를 끄면 기존 캐릭터 설정이 복원됩니다."
+  },
+  {
+    "app": "nai-pocket",
+    "packageName": "com.example.novelaiaccount.r",
     "versionCode": 117,
     "versionName": "0.11.64(R)",
     "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.64R/NAI-Pocket-0.11.64R.apk",
