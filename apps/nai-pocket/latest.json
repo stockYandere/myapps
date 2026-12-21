@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 121,
-  "versionName": "0.11.68(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.68R/NAI-Pocket-0.11.68R.apk",
-  "sha256": "0a8ddd8430a3d255e57a00c949e9fbdd924478f1029c27e58683fc9b09b56904",
+  "versionCode": 122,
+  "versionName": "0.11.69(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.69R/NAI-Pocket-0.11.69R.apk",
+  "sha256": "a2eb24b78798eead20febc092806bcf2fe6997b7daee5974561da9d0693ca1a2",
   "size": 5526353,
   "minSdk": 23,
-  "publishedAt": "2026-12-21T15:19:08Z",
-  "notes": "2인 설정(⋯)의 ‘조합별 비율 · 자동생성’에서 인물 조합을 순서대로 등록하고 총 장수와 비율을 입력하세요. 숫자의 합이 100이 아니어도 등록한 조합끼리 환산하며, 실제 장수를 미리 볼 수 있어요. 0으로 둔 조합은 건너뜁니다. 비율 설정을 적용할 때 무한 반복은 해제됩니다.\n\n자동생성 중 ⋯을 누르면 이미 전송한 그림은 그대로 두고 남은 그림의 조합과 비율을 바꿀 수 있습니다. 오류로 재시도한 요청은 성공한 한 장으로만 셉니다. 일반 생성의 두 사람 고정은 별도로 유지됩니다.\n\n시선, 소맷자락, 손끝, 그림자와 반사로 마음을 암시하는 장면을 늘렸습니다. 기본 400개 중 입술 키스는 8개이며 전체 기본 모음에서는 50장마다 한 번 배정합니다. 직접 만든 장면과 즐겨찾기 전용 추첨은 별도입니다."
+  "publishedAt": "2026-12-21T17:03:05Z",
+  "notes": "캐릭터 전체 목록에서 작품명을 직접 지우거나 바꿀 때까지 기억해요. 캐릭터를 연달아 추가하거나 앱을 다시 열어도 유지됩니다.\n\n위쪽 ‘선택’에서 작품을 고르면 아래 검색창에도 똑같은 이름을 넣고 바로 검색해요. 검색창만 지우면 작품명은 남고 전체 목록을 다시 볼 수 있어요."
 }
