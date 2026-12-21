@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 115,
-  "versionName": "0.11.63(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.63R/NAI-Pocket-0.11.63R.apk",
-  "sha256": "a7e30a8ad3884d1a890fa43c01741ee3884f52aea09df2873008a50709b8d8dc",
-  "size": 5493326,
+  "versionCode": 117,
+  "versionName": "0.11.64(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.64R/NAI-Pocket-0.11.64R.apk",
+  "sha256": "683ec3913b1e79052b9496973d9795a121a4ff8a00a217a46f7817acf6b1075b",
+  "size": 5522194,
   "minSdk": 23,
-  "publishedAt": "2026-12-20T21:25:49Z",
-  "notes": "버튼, 캐릭터 이름, 그림, 읽기 전용 미리보기 등을 길게 눌러도 화면의 글자가 선택되거나 복사·전체 선택 메뉴가 뜨지 않도록 했습니다.\n\n프롬프트와 검색어 등 직접 입력하는 칸에서는 선택·복사·붙여넣기를 그대로 사용할 수 있습니다. 선택한 문구의 랜덤 목록 추가는 프롬프트 편집 칸에서 사용할 수 있습니다. 이전 그림을 길게 눌러 여러 장을 고르는 기능도 유지됩니다."
+  "publishedAt": "2026-12-21T04:20:39Z",
+  "notes": "하단 ‘2인 OFF’를 한 번 눌러 켜세요. ‘생성’과 ‘자동생성’에서 현재 켜 둔 캐릭터 그룹과 작품 필터 안의 여성 두 명을 뽑고, 10개 분류 400개 상황 중 하나를 적용합니다. 일반 랜덤 의상·포즈·장소와 코스프레는 섞이지 않습니다.\n\n메인 긍정·부정은 그대로 보냅니다. 메인에 2girls를 직접 적어 주세요. 공통 장면은 두 캐릭터 프롬프트에, 의상·행동은 역할별로 들어갑니다. 모드를 끄면 이전 캐릭터 칸을 그대로 사용합니다.\n\n2인 모드로 만든 그림을 눌러 ‘이 조합 고정’을 선택하거나 하단 ‘⋯’에서 직접 두 명을 고르세요. 고정 중에는 캐릭터 필터를 바꿔도 두 이름을 유지합니다. ‘⋯’에서 고정 해제, 역할 배정, 분류별 사용, 즐겨찾기, 패키지 추가·편집이 가능합니다."
 }
