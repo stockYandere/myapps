@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 123,
-  "versionName": "0.11.70(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.70R/NAI-Pocket-0.11.70R.apk",
-  "sha256": "4eb5e402ee4fed54160cb680a002dbf70086963bbff7f56b2176c25c87eb500e",
-  "size": 5538641,
+  "versionCode": 124,
+  "versionName": "0.11.71(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.71R/NAI-Pocket-0.11.71R.apk",
+  "sha256": "68d4a6b7a3143d7706be96f68f9c0b602997d0ad95f403b91befa42b406b7d2c",
+  "size": 5542737,
   "minSdk": 23,
-  "publishedAt": "2026-12-23T00:39:43Z",
-  "notes": "2인 모드에 일상·역동적인 포즈·여행·판타지 장면을 50개씩 추가했어요. 총 148개 배경에서 600개 장면을 뽑을 수 있어요. 기존 분류와 즐겨찾기, 직접 수정한 장면은 그대로 유지돼요.\n\n연속으로 뽑을 때 최근 12장의 장소, 6장의 동작, 2장의 구도와 겹치지 않는 장면을 우선해요. 남은 후보가 적으면 덜 겹치는 순서로 뽑아요. 전체 기본 모음에서 입술 키스는 50장에 한 번으로 유지했어요."
+  "publishedAt": "2026-12-23T01:02:06Z",
+  "notes": "자동생성 중 하단 ‘일시중지’를 누르면 다음 요청을 멈춰요. 이미 요청한 한 장은 결과를 받은 뒤 멈춰요. 설정을 고치고 ‘재개’를 누르면 완료한 장수와 진행 순서를 이어갑니다.\n\n일시중지 후 ‘장수 변경’에서 총 목표를 조정하세요. 6장 완료 후 100장을 입력하면 94장만 더 만들어요. 2인 조합 창에서도 바로 일시중지하고 ‘적용 후 재개’할 수 있어요. 장수만 바꾸면 끝난 조합을 제외하고 현재 조합부터 남은 장수를 나눠요. 조합이나 비율까지 바꾸면 전체 조합에 새 비율을 적용해요."
 }
