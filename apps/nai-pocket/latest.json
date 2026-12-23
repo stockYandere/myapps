@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 122,
-  "versionName": "0.11.69(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.69R/NAI-Pocket-0.11.69R.apk",
-  "sha256": "a2eb24b78798eead20febc092806bcf2fe6997b7daee5974561da9d0693ca1a2",
-  "size": 5526353,
+  "versionCode": 123,
+  "versionName": "0.11.70(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.70R/NAI-Pocket-0.11.70R.apk",
+  "sha256": "4eb5e402ee4fed54160cb680a002dbf70086963bbff7f56b2176c25c87eb500e",
+  "size": 5538641,
   "minSdk": 23,
-  "publishedAt": "2026-12-21T17:03:05Z",
-  "notes": "캐릭터 전체 목록에서 작품명을 직접 지우거나 바꿀 때까지 기억해요. 캐릭터를 연달아 추가하거나 앱을 다시 열어도 유지됩니다.\n\n위쪽 ‘선택’에서 작품을 고르면 아래 검색창에도 똑같은 이름을 넣고 바로 검색해요. 검색창만 지우면 작품명은 남고 전체 목록을 다시 볼 수 있어요."
+  "publishedAt": "2026-12-23T00:39:43Z",
+  "notes": "2인 모드에 일상·역동적인 포즈·여행·판타지 장면을 50개씩 추가했어요. 총 148개 배경에서 600개 장면을 뽑을 수 있어요. 기존 분류와 즐겨찾기, 직접 수정한 장면은 그대로 유지돼요.\n\n연속으로 뽑을 때 최근 12장의 장소, 6장의 동작, 2장의 구도와 겹치지 않는 장면을 우선해요. 남은 후보가 적으면 덜 겹치는 순서로 뽑아요. 전체 기본 모음에서 입술 키스는 50장에 한 번으로 유지했어요."
 }
