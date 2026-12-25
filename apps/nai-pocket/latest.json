@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 124,
-  "versionName": "0.11.71(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.71R/NAI-Pocket-0.11.71R.apk",
-  "sha256": "68d4a6b7a3143d7706be96f68f9c0b602997d0ad95f403b91befa42b406b7d2c",
-  "size": 5542737,
+  "versionCode": 125,
+  "versionName": "0.11.72(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.72R/NAI-Pocket-0.11.72R.apk",
+  "sha256": "20c3cf45ccb268c811fc1955f2b0904865e58430729dc3bde0702da4b504d82f",
+  "size": 5538891,
   "minSdk": 23,
-  "publishedAt": "2026-12-23T01:02:06Z",
-  "notes": "자동생성 중 하단 ‘일시중지’를 누르면 다음 요청을 멈춰요. 이미 요청한 한 장은 결과를 받은 뒤 멈춰요. 설정을 고치고 ‘재개’를 누르면 완료한 장수와 진행 순서를 이어갑니다.\n\n일시중지 후 ‘장수 변경’에서 총 목표를 조정하세요. 6장 완료 후 100장을 입력하면 94장만 더 만들어요. 2인 조합 창에서도 바로 일시중지하고 ‘적용 후 재개’할 수 있어요. 장수만 바꾸면 끝난 조합을 제외하고 현재 조합부터 남은 장수를 나눠요. 조합이나 비율까지 바꾸면 전체 조합에 새 비율을 적용해요."
+  "publishedAt": "2026-12-25T06:30:50Z",
+  "notes": "홈 화면에 보라색 주머니와 그림 카드 아이콘을 추가했어요.\n\n캐릭터를 포함한 랜덤 목록 7개 분류와 메인·캐릭터의 자주 쓰는 문구를 등록 즉시 한 글자부터 자동완성에서 찾을 수 있어요. 직접 등록한 항목을 먼저 보여줘요. 여러 태그를 저장했다면 ‘전체’를 눌러 한꺼번에 넣거나 원하는 태그만 따로 고르세요."
 }
