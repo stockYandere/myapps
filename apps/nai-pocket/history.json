@@ -2,6 +2,18 @@
   {
     "app": "nai-pocket",
     "packageName": "com.example.novelaiaccount.r",
+    "versionCode": 126,
+    "versionName": "0.11.73(R)",
+    "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.73R/NAI-Pocket-0.11.73R.apk",
+    "sha256": "dd9a9360835ca65b6d3d6e9b46ad922e9aaf5bd508cad7f5b120ac6ba527a465",
+    "size": 5538891,
+    "minSdk": 23,
+    "publishedAt": "2026-12-25T20:28:33Z",
+    "notes": "최근 그림에 새 썸네일만 추가하고 화면 가까이에 있는 그림부터 표시해요. 그림을 넘길 때 불필요한 저장 검사를 줄였어요. 기록소는 앱을 시작할 때 목록을 만들고 이후 추가·삭제된 항목만 반영해요.\n\n랜덤 후보와 2인 모드 캐릭터 분석 결과를 재사용해요. 목록이나 필터를 바꾸면 다음 추첨부터 반영돼요. 자동완성 사전은 유휴 시간에 나눠 준비해요.\n\n그림 생성, 갤러리 저장, 잔여량 조회를 분리했어요. 자동생성 중 여유가 있을 때는 5장마다, 잔여량이 적거나 단일 생성일 때는 매 장 확인합니다. 일시중지·종료 시에도 남은 분량을 반영해요."
+  },
+  {
+    "app": "nai-pocket",
+    "packageName": "com.example.novelaiaccount.r",
     "versionCode": 125,
     "versionName": "0.11.72(R)",
     "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.72R/NAI-Pocket-0.11.72R.apk",
@@ -346,17 +358,5 @@
     "minSdk": 23,
     "publishedAt": "2026-10-15T21:17:13Z",
     "notes": "앱을 켤 때 오른쪽 기록 영역이 닫혀 있다가 열리는 것처럼 움직이던 현상 수정(처음부터 열린 상태로 표시). 빈 결과 화면 안내 문구를 짧게 줄이고 단어 단위로 줄바꿈해 글자가 가장자리로 밀리지 않게 정렬. 폭 360dp 화면에서 기록 영역이 화면 밖으로 잘리던 문제 수정."
-  },
-  {
-    "app": "nai-pocket",
-    "packageName": "com.example.novelaiaccount.r",
-    "versionCode": 95,
-    "versionName": "0.11.43(R)",
-    "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.43R/NAI-Pocket-0.11.43R.apk",
-    "sha256": "1f167ee6860242b73c31975499ac41e9e5eac2e3a1d662c2c85bdfe833da3b0b",
-    "size": 5152932,
-    "minSdk": 23,
-    "publishedAt": "2026-10-15T20:45:01Z",
-    "notes": "앱 이름을 NAI Pocket(R)로 변경(공백 없이 대문자 R). 버전 표기도 0.11.43(R) 형식으로 통일."
   }
 ]

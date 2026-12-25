@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 125,
-  "versionName": "0.11.72(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.72R/NAI-Pocket-0.11.72R.apk",
-  "sha256": "20c3cf45ccb268c811fc1955f2b0904865e58430729dc3bde0702da4b504d82f",
+  "versionCode": 126,
+  "versionName": "0.11.73(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.73R/NAI-Pocket-0.11.73R.apk",
+  "sha256": "dd9a9360835ca65b6d3d6e9b46ad922e9aaf5bd508cad7f5b120ac6ba527a465",
   "size": 5538891,
   "minSdk": 23,
-  "publishedAt": "2026-12-25T06:30:50Z",
-  "notes": "홈 화면에 보라색 주머니와 그림 카드 아이콘을 추가했어요.\n\n캐릭터를 포함한 랜덤 목록 7개 분류와 메인·캐릭터의 자주 쓰는 문구를 등록 즉시 한 글자부터 자동완성에서 찾을 수 있어요. 직접 등록한 항목을 먼저 보여줘요. 여러 태그를 저장했다면 ‘전체’를 눌러 한꺼번에 넣거나 원하는 태그만 따로 고르세요."
+  "publishedAt": "2026-12-25T20:28:33Z",
+  "notes": "최근 그림에 새 썸네일만 추가하고 화면 가까이에 있는 그림부터 표시해요. 그림을 넘길 때 불필요한 저장 검사를 줄였어요. 기록소는 앱을 시작할 때 목록을 만들고 이후 추가·삭제된 항목만 반영해요.\n\n랜덤 후보와 2인 모드 캐릭터 분석 결과를 재사용해요. 목록이나 필터를 바꾸면 다음 추첨부터 반영돼요. 자동완성 사전은 유휴 시간에 나눠 준비해요.\n\n그림 생성, 갤러리 저장, 잔여량 조회를 분리했어요. 자동생성 중 여유가 있을 때는 5장마다, 잔여량이 적거나 단일 생성일 때는 매 장 확인합니다. 일시중지·종료 시에도 남은 분량을 반영해요."
 }
