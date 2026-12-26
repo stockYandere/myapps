@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 126,
-  "versionName": "0.11.73(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.73R/NAI-Pocket-0.11.73R.apk",
-  "sha256": "dd9a9360835ca65b6d3d6e9b46ad922e9aaf5bd508cad7f5b120ac6ba527a465",
+  "versionCode": 127,
+  "versionName": "0.11.74(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.74R/NAI-Pocket-0.11.74R.apk",
+  "sha256": "bb5d314084cbb9b265271ac1bc6477c2667507d42dfa7e0d49fd779bd8105118",
   "size": 5538891,
   "minSdk": 23,
-  "publishedAt": "2026-12-25T20:28:33Z",
-  "notes": "최근 그림에 새 썸네일만 추가하고 화면 가까이에 있는 그림부터 표시해요. 그림을 넘길 때 불필요한 저장 검사를 줄였어요. 기록소는 앱을 시작할 때 목록을 만들고 이후 추가·삭제된 항목만 반영해요.\n\n랜덤 후보와 2인 모드 캐릭터 분석 결과를 재사용해요. 목록이나 필터를 바꾸면 다음 추첨부터 반영돼요. 자동완성 사전은 유휴 시간에 나눠 준비해요.\n\n그림 생성, 갤러리 저장, 잔여량 조회를 분리했어요. 자동생성 중 여유가 있을 때는 5장마다, 잔여량이 적거나 단일 생성일 때는 매 장 확인합니다. 일시중지·종료 시에도 남은 분량을 반영해요."
+  "publishedAt": "2026-12-26T19:32:33Z",
+  "notes": "프롬프트 세트의 메인 칸에서 ‘이미지 불러오기’를 누르면 이미지 한 장의 메인 긍정·부정을 확인하고 수정할 수 있어요. ‘일괄 적용’을 누르면 모든 번호의 메인이 함께 바뀌고, 각 번호의 캐릭터와 생성 설정은 그대로 유지돼요."
 }
