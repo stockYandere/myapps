@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 127,
-  "versionName": "0.11.74(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.74R/NAI-Pocket-0.11.74R.apk",
-  "sha256": "bb5d314084cbb9b265271ac1bc6477c2667507d42dfa7e0d49fd779bd8105118",
+  "versionCode": 128,
+  "versionName": "0.11.75(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.75R/NAI-Pocket-0.11.75R.apk",
+  "sha256": "4253283dcd2694adad5ce79c2e359f12973533dd545a657ab69af26c93ef15bc",
   "size": 5538891,
   "minSdk": 23,
-  "publishedAt": "2026-12-26T19:32:33Z",
-  "notes": "프롬프트 세트의 메인 칸에서 ‘이미지 불러오기’를 누르면 이미지 한 장의 메인 긍정·부정을 확인하고 수정할 수 있어요. ‘일괄 적용’을 누르면 모든 번호의 메인이 함께 바뀌고, 각 번호의 캐릭터와 생성 설정은 그대로 유지돼요."
+  "publishedAt": "2026-12-26T19:46:28Z",
+  "notes": "세트의 메인 칸에서 ‘이미지 불러오기’로 메인 긍정·부정을 수정하고 모든 번호에 일괄 적용할 수 있어요. 캐릭터와 생성 설정은 그대로 유지돼요. 캐릭터 확대 편집창에서 입력칸과 버튼이 제자리에 표시되도록 수정했어요."
 }
