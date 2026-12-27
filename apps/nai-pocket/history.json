@@ -2,6 +2,18 @@
   {
     "app": "nai-pocket",
     "packageName": "com.example.novelaiaccount.r",
+    "versionCode": 129,
+    "versionName": "0.11.76(R)",
+    "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.76R/NAI-Pocket-0.11.76R.apk",
+    "sha256": "5975a9f83b5daefa8a5aeed2bd18048f3c6b2fef26b4a0892aab4a408e0839b8",
+    "size": 5538891,
+    "minSdk": 23,
+    "publishedAt": "2026-12-27T19:51:55Z",
+    "notes": "다른 앱을 볼 때 프롬프트 세트가 다음 장에서 멈추는 문제를 수정했어요. 다음 장과 오류 재시도를 안드로이드에서 예약하고, 중단 전 예약이 새 작업에 영향을 주지 않도록 했어요. 배터리 제한이 켜져 있으면 세트를 시작할 때 안내해요."
+  },
+  {
+    "app": "nai-pocket",
+    "packageName": "com.example.novelaiaccount.r",
     "versionCode": 128,
     "versionName": "0.11.75(R)",
     "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.75R/NAI-Pocket-0.11.75R.apk",
@@ -346,17 +358,5 @@
     "minSdk": 23,
     "publishedAt": "2026-10-16T05:51:22Z",
     "notes": "0~4번 모든 화면의 탭 버튼을 다시 오른쪽에 작게 모음(엄지 가까이, 다섯 화면 모두 같은 위치)."
-  },
-  {
-    "app": "nai-pocket",
-    "packageName": "com.example.novelaiaccount.r",
-    "versionCode": 98,
-    "versionName": "0.11.46(R)",
-    "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.46R/NAI-Pocket-0.11.46R.apk",
-    "sha256": "60a5e7c00b8ac13f63208ac1e85e0b5b8a56f5b137a093b62a00ee9d9e6654c5",
-    "size": 5152932,
-    "minSdk": 23,
-    "publishedAt": "2026-10-16T05:27:06Z",
-    "notes": "1~4번 화면의 탭 줄도 0번(결과)처럼 화면 폭 전체로 넓힘. 결과 화면 안내에 '따라가기' 설명 추가(켜면 오른쪽 기록을 스크롤할 때 맨 위에 보이는 그림이 크게 표시, 끄면 직접 누른 그림만 표시). 따라가기를 켜고 끌 때도 같은 설명을 잠깐 표시."
   }
 ]

@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 128,
-  "versionName": "0.11.75(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.75R/NAI-Pocket-0.11.75R.apk",
-  "sha256": "4253283dcd2694adad5ce79c2e359f12973533dd545a657ab69af26c93ef15bc",
+  "versionCode": 129,
+  "versionName": "0.11.76(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.76R/NAI-Pocket-0.11.76R.apk",
+  "sha256": "5975a9f83b5daefa8a5aeed2bd18048f3c6b2fef26b4a0892aab4a408e0839b8",
   "size": 5538891,
   "minSdk": 23,
-  "publishedAt": "2026-12-26T19:46:28Z",
-  "notes": "세트의 메인 칸에서 ‘이미지 불러오기’로 메인 긍정·부정을 수정하고 모든 번호에 일괄 적용할 수 있어요. 캐릭터와 생성 설정은 그대로 유지돼요. 캐릭터 확대 편집창에서 입력칸과 버튼이 제자리에 표시되도록 수정했어요."
+  "publishedAt": "2026-12-27T19:51:55Z",
+  "notes": "다른 앱을 볼 때 프롬프트 세트가 다음 장에서 멈추는 문제를 수정했어요. 다음 장과 오류 재시도를 안드로이드에서 예약하고, 중단 전 예약이 새 작업에 영향을 주지 않도록 했어요. 배터리 제한이 켜져 있으면 세트를 시작할 때 안내해요."
 }
