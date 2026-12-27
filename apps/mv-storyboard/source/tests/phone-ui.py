@@ -1,0 +1,100 @@
+"""Exercise the shipped assets at phone size. The bridge double persists across reloads."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json, os
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM", "/usr/bin/chromium"), args=["--no-sandbox","--allow-file-access-from-files"])
+    page = browser.new_page(viewport={"width": 384, "height": 790})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("dialog", lambda d: d.accept() if d.type != 'prompt' else d.accept(d.default_value or '테스트'))
+    page.add_init_script("""const store=localStorage;window.Board={
+    readGuide:()=>store.guide||'',saveGuide:t=>(store.guide=t,true),checkUpdate:()=>window.checked=true,
+    uuid:()=>crypto.randomUUID(),active:()=>store.active||'',select:id=>store.active=id,
+    list:()=>JSON.stringify(Object.keys(store).filter(k=>k.startsWith('p:')).map(k=>[k.slice(2),JSON.parse(store[k]).title])),
+    read:id=>store['p:'+id],save:(id,data)=>{store['p:'+id]=data;return true},
+    remove:id=>{store.removeItem('p:'+id);return true}, copy:t=>window.copied=t,readClipboard:()=>window.copied||'',readPhrases:()=>store.phrases||'[]',savePhrases:t=>(store.phrases=t,true),send:t=>window.sent=t,
+    exportJson:(id,title,text)=>window.exported=text,pick:()=>{}}""")
+    page.goto((Path(__file__).resolve().parents[1]/"assets/index.html").as_uri())
+    page.locator("#story").fill("결말"); page.locator("#direction").fill("전주 · 회상")
+    srt = "\n\n".join(f"{i+1}\n00:{i//60:02}:{i%60:02},000 --> 00:{i//60:02}:{i%60:02},900\n가사 {i}" for i in range(64))
+    page.evaluate("(s)=>receiveFile(Board.active(),1,s)",srt)
+    rows = page.locator("#rows button:not(.gap)"); assert rows.count()==64
+    page.locator('[data-tab=plan]').click()
+    page.locator('#gpt').click()
+    assert '자연스러운 영어 문장' in page.evaluate('copied')
+    page.locator('#editGuide').click()
+    guide=page.locator('#guide')
+    default=guide.input_value()
+    assert default in page.evaluate('copied')
+    for width,height in [(320,600),(384,790),(412,870),(360,320)]:
+        page.set_viewport_size(dict(width=width,height=height))
+        assert page.evaluate("""['guide','saveGuide','resetGuide','closeGuide'].every(id=>{
+          let r=document.getElementById(id).getBoundingClientRect();
+          return r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth && r.height>25})""")
+    page.set_viewport_size(dict(width=384,height=790))
+    guide.fill('  ');page.locator('#saveGuide').click()
+    assert guide.is_visible()
+    guide.fill('공통 지시문 1줄\n공통 지시문 2줄')
+    page.locator('#saveGuide').click()
+    page.reload();page.locator('[data-tab=plan]').click();page.locator('#gpt').click()
+    copied=page.evaluate('copied')
+    assert copied.startswith('공통 지시문 1줄\n공통 지시문 2줄') and '가사 63' in copied and '전주 · 회상' in copied and 'Mina' not in copied
+    page.locator('[data-tab=board]').click()
+    page.locator("#import").click()
+    data=page.evaluate("p.shots.map((s,i)=>({shot_id:s.shot_id,scene:'장면 '+i,characters:['shot '+i,'person B']})).reverse()")
+    page.locator("#json").fill(json.dumps(data,ensure_ascii=False));page.locator("#applyJson").click()
+    rows.first.click();page.locator("#scene").fill("수정");page.locator("#addChar").click();page.locator("#prompt").fill("person C");page.locator("#slotTabs button").first.click();assert page.locator("#prompt").input_value()=="shot 0";page.locator("#apply").click()
+    rows.first.click();page.locator("#split").click();page.locator("#acceptEntry").click();assert rows.count()==65
+    rows.nth(1).click();page.locator("#deleteShot").click();assert rows.count()==64
+    assert page.locator("#rows .gap").count()==0;page.locator("#gaps").click();page.locator("#rows .gap").first.click();page.locator("#prompt").fill("gap");page.locator("#apply").click()
+    page.locator("#add").click();page.locator("#prompt").fill("ending");page.locator("#apply").click()
+    page.locator('[data-tab=out]').click();page.locator("#send").click();page.locator("#copy").click();page.locator("#export").click()
+    assert page.evaluate("JSON.stringify(JSON.parse(exported))===sent && JSON.parse(sent)[0].characters.join('|')==='shot 0|person B|person C' && JSON.parse(sent).length===66 && copied.split('\\n').length===66")
+    assert page.evaluate("document.documentElement.scrollHeight<=innerHeight && document.documentElement.scrollWidth<=innerWidth")
+    page.reload();assert page.locator("#board").is_visible();assert page.locator("#story").input_value()=="결말"
+    page.locator('[data-tab=board]').click();assert rows.count()==66 and '수정' in rows.first.inner_text()
+    # Copy the live slot, including unsaved edits, and paste at a selected range in C2.
+    rows.first.click()
+    original="앞줄\n두 번째 줄"
+    page.locator("#prompt").fill(original)
+    slot=page.locator(".slotEditor")
+    slot.get_by_role("button",name="전체 복사",exact=True).click()
+    page.locator("#slotTabs button").nth(1).click()
+    page.locator("#prompt").fill("앞삭제뒤")
+    page.locator("#prompt").evaluate("(f)=>{f.focus();f.setSelectionRange(1,3)}")
+    slot.get_by_role("button",name="붙여넣기",exact=True).click()
+    assert page.locator("#prompt").input_value()=="앞"+original+"뒤"
+    slot.get_by_role("button",name="문구",exact=True).click()
+    page.locator("#phraseText").fill(original);page.locator("#savePhrase").click()
+    page.locator("#closePhrases").click();page.locator("#apply").click()
+    page.locator("#manage").click();page.locator("#create").click()
+    page.locator("#entryText").fill("두 번째 프로젝트");page.locator("#acceptEntry").click()
+    page.reload()
+    page.locator("#story").fill("가끝")
+    page.locator("#story").evaluate("(f)=>{f.focus();f.setSelectionRange(1,1)}")
+    page.locator(".inputGroup").filter(has=page.locator("#story")).get_by_role("button",name="문구",exact=True).click()
+    page.locator(".pickPhrase").click()
+    assert page.locator("#story").input_value()=="가"+original+"끝"
+    page.reload();assert page.locator("#story").input_value()=="가"+original+"끝"
+    page.locator('#editGuide').click()
+    assert guide.input_value().startswith('공통 지시문')
+    guide.fill('취소할 내용')
+    assert page.evaluate('handleBack()')
+    page.locator('#editGuide').click()
+    assert guide.input_value().startswith('공통 지시문')
+    page.locator('#closeGuide').click()
+    page.evaluate("(s)=>receiveFile(Board.active(),1,s)",'1\n00:00:00,000 --> 00:00:04,000\n새 프로젝트 가사')
+    page.locator('[data-tab=plan]').click();page.locator('#gpt').click()
+    copied=page.evaluate('copied')
+    assert '공통 지시문' in copied and '새 프로젝트 가사' in copied and '가사 63' not in copied
+    page.locator('#editGuide').click();page.locator('#resetGuide').click()
+    assert guide.input_value()==default
+    page.locator('#saveGuide').click();page.locator('#gpt').click()
+    assert page.evaluate('copied').startswith(default)
+    page.locator('#manage').click();page.locator('#checkUpdate').click()
+    assert page.evaluate('checked')
+    assert not errors, errors
+    browser.close()
+print("Phone UI: import, edit, split, remove, gap/end, output equivalence and restart passed.")

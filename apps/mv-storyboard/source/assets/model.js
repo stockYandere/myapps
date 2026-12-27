@@ -1,0 +1,144 @@
+'use strict';
+const Model=(()=>{
+ function fail(text){throw new Error(text)}
+ function timestamp(t){
+   const m=/^(\d{2,}):([0-5]\d):([0-5]\d)[,.](\d{3})$/.exec(t.trim());
+   if(!m)fail('시간 형식은 00:00:00,000입니다.');
+   const v=((Number(m[1])*60+Number(m[2]))*60+Number(m[3]))*1000+Number(m[4]);
+   if(!Number.isSafeInteger(v))fail('시간 범위를 확인하세요.');
+   return v;
+ }
+ function time(v){return [Math.floor(v/3600000),Math.floor(v/60000)%60,Math.floor(v/1000)%60].map(n=>String(n).padStart(2,'0')).join(':')+','+String(v%1000).padStart(3,'0')}
+ function ordered(rows){return rows.slice().sort((a,b)=>(a.extra||0)-(b.extra||0)||a.start_ms-b.start_ms)}
+ function shot(uuid,start,end,lyric=''){return {shot_id:uuid(),start_ms:start,end_ms:end,lyric,scene:'',prompt:''}}
+ function srt(input,uuid){
+   const lines=input.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');let i=0;const rows=[];
+   while(i<lines.length){
+     if(!lines[i].trim()){i++;continue}
+     if(!/^\d+$/.test(lines[i].trim()))fail((i+1)+'행 · 자막 번호가 필요합니다.');
+     const loc=++i+1;
+     try{
+       const t=(lines[i++]||'').split(/\s*-->\s*/);if(t.length!==2)fail('시작 --> 종료 형식을 확인하세요.');
+       const a=timestamp(t[0]),b=timestamp(t[1]);if(b<=a)fail('종료가 시작보다 늦어야 합니다.');
+       const lyric=[];while(i<lines.length&&lines[i].trim())lyric.push(lines[i++]);
+       if(!lyric.length)fail('가사가 비어 있습니다.');
+       if(lyric.some((v,k)=>k>0&&v.includes('-->')&&/^\d+$/.test(lyric[k-1])))fail('자막 사이에 빈 줄이 필요합니다.');
+       rows.push(shot(uuid,a,b,lyric.join('\n')));
+     }catch(e){fail(loc+'행 · '+e.message)}
+   }
+   if(!rows.length)fail('자막 항목이 없습니다.');return ordered(rows)
+ }
+ function slots(row){return Array.isArray(row.characters)?row.characters:[row.prompt||'']}
+ const defaultGuide=`가사에 맞춰 AI 일러스트 뮤직비디오를 기획해 줘. 사건은 전체 스토리의 흐름을 따르고, 가사의 감정은 인물의 행동과 표정으로 보여 줘. 반복되는 가사는 구도를 바꾸고 무가사 컷은 앞뒤 장면을 이어 줘.
+
+각 인물의 프롬프트는 자연스러운 영어 문장으로 써 줘. 쉼표로 단어나 태그만 나열하지 말고, 누가 어디에서 무엇을 하는지 눈앞에 그려지게 묘사해 줘. 인물의 이름과 주요 외형을 유지하고, 시선과 표정, 손짓을 장면에 맞춰 줘. 두 사람이 함께 나오면 서로의 위치와 동작이 맞물리게 해 줘. 공통 그림체는 Pocket에서 적용할게.
+
+영어 문장 예시
+C1  Mina, the girl with short red hair, smiles shyly as she holds her umbrella out to Yuna at the bus stop.
+C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella, meeting Mina’s gaze.`;
+ function makeRequest(project,uuid,guide=defaultGuide){
+   const rows=ordered(project.shots);
+   if(!rows.length)fail('먼저 SRT를 가져오거나 컷을 추가하세요.');
+   const ids=rows.map(r=>r.shot_id);
+   const old=project.gpt_request;
+   const snapshot=old&&Array.isArray(old.ids)&&old.ids.length===ids.length&&ids.every((id,i)=>old.ids[i]===id)
+     ? old : {key:uuid().replace(/-/g,'').slice(0,12),ids};
+   function clock(ms){
+     const seconds=Math.round(ms/1000);
+     return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+   }
+   const list=rows.map((r,i)=>String(i+1).padStart(3,'0')+'  '+(r.temporary?'':clock(r.start_ms)+'–'+clock(r.end_ms)+'  ')+(r.lyric.trim().replace(/\s*\n\s*/g,' / ')||'(무가사)'));
+   const example=JSON.stringify({request:snapshot.key,cuts:[{cut:"001",scene:"한국어 장면 설명",characters:["C1 프롬프트","C2 프롬프트"]}]});
+   const parts=[guide.trim()||defaultGuide];
+   if(project.story.trim())parts.push('전체 스토리\n'+project.story.trim());
+   if(project.direction.trim())parts.push('구간별 연출\n'+project.direction.trim());
+   parts.push('응답 형식\n모든 컷의 scene에는 한국어 장면 설명을, characters에는 해당 컷에 등장하는 인물별 영어 프롬프트를 C1부터 한 명당 문자열 하나씩 순서대로 넣어 줘. 배경만 나오는 컷은 배경을 묘사하는 영어 프롬프트 하나를 넣어 줘. 아래 구조와 요청 코드, 컷 목록의 번호를 유지하고 JSON만 응답해 줘.\n'+example);
+   parts.push('컷 목록\n'+list.join('\n'));
+   return {snapshot,text:parts.join('\n\n')}
+ }
+ function planImport(text,project,uuid){
+   let data;
+   try{data=JSON.parse(text.trim().replace(/^\x60{3}(?:json)?\s*\n?([\s\S]*?)\s*\x60{3}$/i,'$1'))}catch(e){fail('JSON 구문 오류 · '+e.message)}
+   if(Array.isArray(data)&&data.every(c=>c&&c.cut!=null))data={cuts:data};
+   const rows=ordered(project.shots),old=project.gpt_request;
+   let snapshot=old;
+   if(data && Array.isArray(data.cuts)){
+     const same=rows.length&&old&&Array.isArray(old.ids)&&old.ids.length===rows.length&&old.ids.every((id,i)=>id===rows[i].shot_id);
+     snapshot=same?{...old,ids:old.ids.slice()}:{key:data.request||null,ids:rows.map(r=>r.shot_id)};
+     const base=snapshot.ids.length;
+     let position=rows.reduce((n,r)=>Math.max(n,r.end_ms),0);
+     const extra=data.cuts.filter(c=>c&&Number(c.cut)>base).sort((a,b)=>a.cut-b.cut);
+     for(const c of extra){
+       if(Number(c.cut)!==snapshot.ids.length+1)fail('추가 컷 번호가 연속되지 않습니다 · '+c.cut);
+       // Sequence positions only. Never infer timing from scene text.
+       const row=shot(uuid,position,position+1,typeof c.lyric==='string'?c.lyric:'');
+       position++;
+       row.temporary=true;
+       const section=String(c.scene).match(/(전주|간주|후주|무가사)\s*\d+:/);
+       if(section){row.section=section[1];row.instrumental=true}
+       rows.push(row);snapshot.ids.push(row.shot_id)
+     }
+   }
+   for(const c of (Array.isArray(data)?data:data&&Array.isArray(data.cuts)?data.cuts:[])){
+     if(c&&Array.isArray(c.characters)&&!c.characters.length&&typeof c.scene==='string'){
+       const bg=c.scene.match(/\((scenery,\s*no humans[\s\S]*)\)\s*$/i);
+       c.characters=[bg?bg[1]:'scenery, no humans, '+c.scene]
+     }
+   }
+   const changes=edits(JSON.stringify(data),rows,snapshot);
+   return {rows,snapshot,changes}
+ }
+ function edits(input,rows,snapshot){
+   let value;try{value=JSON.parse(input.trim().replace(/^\x60{3}(?:json)?\s*\n?([\s\S]*?)\s*\x60{3}$/i,'$1'))}catch(e){fail('JSON 구문 오류 · '+e.message)}
+   if(value&&typeof value==='object'&&!Array.isArray(value)){
+     if(!snapshot||!Array.isArray(snapshot.ids))snapshot={ids:ordered(rows).map(r=>r.shot_id)};
+     if(!Array.isArray(value.cuts))fail('cuts 배열이 필요합니다.');
+     value=value.cuts.map((r,i)=>{
+       if(!r||!['number','string'].includes(typeof r.cut)||!/^\d+$/.test(String(r.cut)))fail((i+1)+'번째 항목 · 컷 번호가 필요합니다.');
+       const id=snapshot.ids[Number(r.cut)-1];
+       if(!id)fail('요청에 없는 컷 번호 · '+r.cut);
+       return {...r,shot_id:id}
+     })
+   }
+   if(!Array.isArray(value)||!value.length)fail('비어 있지 않은 JSON 배열이 필요합니다.');
+   const ids=new Set(rows.map(r=>r.shot_id)),seen=new Set();
+   value.forEach((r,i)=>{
+     if(!r||typeof r.shot_id!=='string'||typeof r.scene!=='string')fail((i+1)+'번째 항목 · shot_id와 scene 문자열이 필요합니다.');
+     if(r.characters===undefined&&typeof r.prompt!=='string')fail((i+1)+'번째 항목 · characters 배열이 필요합니다.');
+     if(r.characters!==undefined&&(!Array.isArray(r.characters)||!r.characters.length||r.characters.length>32||r.characters.some(c=>typeof c!=='string'||c.length>12000)))fail((i+1)+'번째 항목 · 캐릭터 프롬프트를 확인하세요.');
+     if(!ids.has(r.shot_id))fail('알 수 없는 컷 ID · '+r.shot_id);
+     if(seen.has(r.shot_id))fail('중복 컷 ID · '+r.shot_id);seen.add(r.shot_id);
+   });return new Map(value.map(r=>[r.shot_id,r]))
+ }
+ function split(rows,id,at,uuid){
+   const idx=rows.findIndex(r=>r.shot_id===id),r=rows[idx];
+   if(!r||at<=r.start_ms||at>=r.end_ms)fail('분할 시각은 선택한 컷 안에 있어야 합니다.');
+   const next={...r,shot_id:uuid(),start_ms:at};rows.splice(idx,1,{...r,end_ms:at},next);return next.shot_id
+ }
+ function output(rows){
+   if(!rows.length)fail('먼저 컷을 추가하세요.');
+   return ordered(rows).map((r,i)=>{
+     const characters=slots(r).map((text,j)=>{
+       const clean=text.trim().replace(/[\r\n]+/g,' ');
+       if(!clean&&!slots(r).some(v=>v.trim()))fail('빈 프롬프트 · '+(i+1)+'번 컷 C'+(j+1));
+       if(clean.length>12000)fail((i+1)+'번 컷 C'+(j+1)+'가 12,000자를 초과합니다.');
+       return clean
+     });
+     return {order:i+1,characters}
+   })
+
+ }
+ function attachSrt(shots,cues){
+   const rows=ordered(shots),main=rows.filter(r=>!r.instrumental);
+   if(main.length!==cues.length&&rows.length!==cues.length)fail('일반 컷 '+main.length+'개와 자막 '+cues.length+'개의 수가 다릅니다. 기존 컷을 유지했습니다.');
+   let i=0;
+   const all=rows.length===cues.length;
+   return rows.map(r=>{
+     if(!all&&r.instrumental)return {...r,extra:rows.indexOf(r)+1};
+     const {start_ms,end_ms,lyric}=cues[i++];
+     return {...r,start_ms,end_ms,lyric,temporary:false}
+   })
+ }
+ return {defaultGuide,attachSrt,planImport,makeRequest,slots,timestamp,time,ordered,shot,srt,edits,split,output}
+})();
+if(typeof module!=='undefined')module.exports=Model;

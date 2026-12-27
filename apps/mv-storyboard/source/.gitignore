@@ -1,0 +1,6 @@
+dist/
+*.jks
+*.keystore
+*.p12
+*.idsig
+__pycache__/
