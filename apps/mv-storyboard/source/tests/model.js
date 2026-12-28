@@ -64,3 +64,32 @@ for(const data of [numbered,{cuts:numbered},{request:'foreign',cuts:numbered}]){
 }
 assert.throws(()=>m.planImport(JSON.stringify({cuts:[numbered[1],numbered[1]]}),{shots:[]},uuid));
 console.log('Empty project, reordered cuts, SRT link, mismatch, missing request and duplicates passed.');
+
+const inserts={request:'sparse',cuts:Array.from({length:12},(_,i)=>({cut:String(i+40).padStart(3,'0'),scene:'scene '+i,characters:['A'+i,'B'+i]})).reverse()};
+function imported(data,project={shots:[]}){
+ const plan=m.planImport(JSON.stringify(data),project,uuid);
+ return {shots:plan.rows.map(r=>{
+   const c=plan.changes.get(r.shot_id);
+   return c?{...r,scene:c.scene,characters:m.slots(c)}:r
+ }),gpt_request:plan.snapshot}
+}
+for(const size of [0,2,33,39]){
+ const base={shots:Array.from({length:size},(_,i)=>({...m.shot(uuid,i*10,i*10+10,'song'),scene:'original',characters:['old']}))};
+ const first=imported(inserts,base);
+ assert.equal(first.shots.length,size+12);
+ assert.deepEqual(first.shots.slice(0,size),base.shots);
+ assert.deepEqual(m.output(first.shots).slice(size).map(x=>x.characters),inserts.cuts.map(x=>x.characters).reverse());
+ assert.deepEqual(imported(inserts,JSON.parse(JSON.stringify(first))),first);
+}
+const sparse=imported([{cut:10000000,characters:['C']},{cut:'002',characters:['A']},{cut:5,prompt:'B'}]);
+assert.deepEqual(m.output(sparse.shots).map(x=>x.characters),[['A'],['B'],['C']]);
+assert.deepEqual(imported([{cut:5,characters:['B']}],sparse),sparse);
+assert.deepEqual(m.output(imported(m.output(sparse.shots)).shots),m.output(sparse.shots));
+assert.equal(imported([{cut:'001',characters:['new']}],{shots:[{...board.shots[0],scene:'keep'}]}).shots[0].scene,'keep');
+for(const cut of [0,-1,1.5,'bad',Number.MAX_SAFE_INTEGER+1])assert.throws(()=>imported([{cut,characters:['no']}]));
+assert.throws(()=>imported([{cut:'040',characters:['A']},{cut:40,characters:['B']}]));
+console.log('Sparse imports, 040–051, repeat import, prompt-only and export round-trip passed.');
+const compressed=imported([{cut:2,characters:['source2']},{cut:4,characters:['source4']}]);
+const denseReply=imported([{cut:2,characters:['local2']},{cut:1,characters:['local1']}],compressed);
+assert.deepEqual(m.output(denseReply.shots).map(x=>x.characters),[['local1'],['local2']]);
+assert.throws(()=>imported([{cut:40,characters:[]}]));

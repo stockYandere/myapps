@@ -147,7 +147,8 @@ function importEdits(text){
  const conflict=p.shots.some(r=>{const c=changes.get(r.shot_id);return c&&((r.scene&&r.scene!==c.scene)||(Model.slots(r).some(Boolean)&&JSON.stringify(Model.slots(r))!==JSON.stringify(Model.slots(c))))});
  if(conflict&&!confirm('기존 장면 또는 프롬프트를 덮어쓸까요?'))return;
  commit(rows.map(r=>{const c=changes.get(r.shot_id);if(!c)return r;const updated={...r,scene:c.scene,characters:Model.slots(c).slice()};delete updated.prompt;return updated}),snapshot);
- $('importBox').close();$('json').value=''
+ if($('importBox').open){$('importBox').close();$('json').value=''}
+ if(tab!=='board')show('board')
 }
 function receiveFile(id,type,value){run(()=>{if(id!==p.project_id)throw Error('프로젝트가 변경됐습니다. 파일을 다시 선택하세요.');
  if(type===2){importEdits(value);return}
@@ -160,7 +161,10 @@ function receiveFile(id,type,value){run(()=>{if(id!==p.project_id)throw Error('�
  if(p.shots.length&&!confirm('기존 컷 '+p.shots.length+'개를 새 SRT로 교체할까요?'))return;
  commit(rows,null);show('board')
 })}
-click('import',()=>$('importBox').showModal());click('closeImport',()=>$('importBox').close());click('pickJson',()=>Board.pick(p.project_id,2));click('applyJson',()=>importEdits($('json').value));
+click('import',()=>Board.pick(p.project_id,2));
+click('pasteJson',()=>{$('projectMenu').close();$('importBox').showModal()});
+click('closeImport',()=>$('importBox').close());
+click('applyJson',()=>importEdits($('json').value));
 click('copy',()=>Board.copy(Model.output(p.shots).map(x=>x.characters.map((t,i)=>'C'+(i+1)+': '+t).join(' | ')).join('\n')));
 click('export',()=>Board.exportJson(p.project_id,p.title,JSON.stringify(Model.output(p.shots),null,2)));
 click('send',()=>{const rows=Model.output(p.shots);if(rows.length>200)throw Error('NAI Pocket 세트당 최대 200컷입니다.');Board.send(JSON.stringify(rows))});

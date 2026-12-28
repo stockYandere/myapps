@@ -64,28 +64,50 @@ C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella,
  function planImport(text,project,uuid){
    let data;
    try{data=JSON.parse(text.trim().replace(/^\x60{3}(?:json)?\s*\n?([\s\S]*?)\s*\x60{3}$/i,'$1'))}catch(e){fail('JSON 구문 오류 · '+e.message)}
-   if(Array.isArray(data)&&data.every(c=>c&&c.cut!=null))data={cuts:data};
+   if(Array.isArray(data)&&data.every(c=>c&&(c.cut!=null||c.shot_id==null)))data={cuts:data};
    const rows=ordered(project.shots),old=project.gpt_request;
    let snapshot=old;
    if(data && Array.isArray(data.cuts)){
      const same=rows.length&&old&&Array.isArray(old.ids)&&old.ids.length===rows.length&&old.ids.every((id,i)=>id===rows[i].shot_id);
      snapshot=same?{...old,ids:old.ids.slice()}:{key:data.request||null,ids:rows.map(r=>r.shot_id)};
-     const base=snapshot.ids.length;
+     // Keep board positions dense. Remember sparse source numbers for later
+     // imports of the same request without allocating any missing shots.
+     const base=rows.length,source=data.request||null;
+     const known=new Map();
+     rows.forEach((r,i)=>{if(r.sourceCut && r.sourceRequest===source)known.set(r.sourceCut,i+1)});
+     const byNumber=new Map();
+     data.cuts.forEach((c,i)=>{
+       if(!c||typeof c!=='object'||Array.isArray(c))fail((i+1)+'번째 컷을 확인하세요.');
+       const v=c.cut??c.order??(i+1),n=Number(v);
+       if(!['number','string'].includes(typeof v)||!/^\d+$/.test(String(v))||!Number.isSafeInteger(n)||n<1)fail((i+1)+'번째 컷 번호를 확인하세요.');
+       if(byNumber.has(n))fail('중복 컷 번호 · '+v);
+       byNumber.set(n,c)
+     });
+     // A complete 001..N response or an exported order list uses local positions.
+     const dense=Array.from(byNumber.keys()).every(n=>n<=byNumber.size);
+     if(dense)known.clear();
      let position=rows.reduce((n,r)=>Math.max(n,r.end_ms),0);
-     const extra=data.cuts.filter(c=>c&&Number(c.cut)>base).sort((a,b)=>a.cut-b.cut);
-     for(const c of extra){
-       if(Number(c.cut)!==snapshot.ids.length+1)fail('추가 컷 번호가 연속되지 않습니다 · '+c.cut);
-       // Sequence positions only. Never infer timing from scene text.
-       const row=shot(uuid,position,position+1,typeof c.lyric==='string'?c.lyric:'');
-       position++;
-       row.temporary=true;
-       const section=String(c.scene).match(/(전주|간주|후주|무가사)\s*\d+:/);
-       if(section){row.section=section[1];row.instrumental=true}
-       rows.push(row);snapshot.ids.push(row.shot_id)
+     for(const n of Array.from(byNumber.keys()).sort((a,b)=>a-b)){
+       const c=byNumber.get(n);
+       let index=(c.cut!=null&&known.get(n))||(n<=base?n:0);
+       if(!index){
+         // Sequence positions only. Never infer timing from scene text.
+         const row=shot(uuid,position,position+1,typeof c.lyric==='string'?c.lyric:'');
+         position++;
+         row.temporary=true;
+         index=rows.length+1;
+         if(index!==n){row.sourceCut=n;row.sourceRequest=source}
+         const section=String(c.scene).match(/(전주|간주|후주|무가사)\s*\d+:/);
+         if(section){row.section=section[1];row.instrumental=true}
+         if(rows.length&&rows[rows.length-1].extra)row.extra=rows[rows.length-1].extra+1;
+         rows.push(row);snapshot.ids.push(row.shot_id)
+       }
+       c.cut=index;
+       if(c.scene===undefined)c.scene=rows[index-1].scene||''
      }
    }
    for(const c of (Array.isArray(data)?data:data&&Array.isArray(data.cuts)?data.cuts:[])){
-     if(c&&Array.isArray(c.characters)&&!c.characters.length&&typeof c.scene==='string'){
+     if(c&&Array.isArray(c.characters)&&!c.characters.length&&typeof c.scene==='string'&&c.scene.trim()){
        const bg=c.scene.match(/\((scenery,\s*no humans[\s\S]*)\)\s*$/i);
        c.characters=[bg?bg[1]:'scenery, no humans, '+c.scene]
      }

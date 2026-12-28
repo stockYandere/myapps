@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     list:()=>JSON.stringify(Object.keys(store).filter(k=>k.startsWith('p:')).map(k=>[k.slice(2),JSON.parse(store[k]).title])),
     read:id=>store['p:'+id],save:(id,data)=>{store['p:'+id]=data;return true},
     remove:id=>{store.removeItem('p:'+id);return true}, copy:t=>window.copied=t,readClipboard:()=>window.copied||'',readPhrases:()=>store.phrases||'[]',savePhrases:t=>(store.phrases=t,true),send:t=>window.sent=t,
-    exportJson:(id,title,text)=>window.exported=text,pick:()=>{}}""")
+    exportJson:(id,title,text)=>window.exported=text,pick:(id,type)=>window.pickArgs=[id,type]}""")
     page.goto((Path(__file__).resolve().parents[1]/"assets/index.html").as_uri())
     assert page.locator("#plan textarea").count()==1
     assert page.locator("#plan .textTools button").all_text_contents()==["문구","붙여넣기"]
@@ -74,7 +74,9 @@ with sync_playwright() as pw:
     page.locator('[data-tab=board]').click()
     page.locator("#import").click()
     data=page.evaluate("p.shots.map((s,i)=>({shot_id:s.shot_id,scene:'장면 '+i,characters:['shot '+i,'person B']})).reverse()")
-    page.locator("#json").fill(json.dumps(data,ensure_ascii=False));page.locator("#applyJson").click()
+    assert page.evaluate("pickArgs[0]===Board.active() && pickArgs[1]===2")
+    assert not page.locator("#importBox").is_visible()
+    page.evaluate("(text)=>receiveFile(...pickArgs,text)",json.dumps(data,ensure_ascii=False))
     rows.first.click();page.locator("#scene").fill("수정");page.locator("#addChar").click();page.locator("#prompt").fill("person C");page.locator("#slotTabs button").first.click();assert page.locator("#prompt").input_value()=="shot 0";page.locator("#apply").click()
     rows.first.click();page.locator("#split").click();page.locator("#acceptEntry").click();assert rows.count()==65
     rows.nth(1).click();page.locator("#deleteShot").click();assert rows.count()==64
@@ -173,6 +175,25 @@ with sync_playwright() as pw:
     page.locator('#apply').click()
     assert page.evaluate("projects().length")==count+4
     assert page.evaluate("p.shots[0].lyric")=="직접 쓴 가사"
+    cold_start()
+    page.locator('[data-tab=board]').click()
+    page.locator('#import').click()
+    pending=page.evaluate("pickArgs")
+    assert pending==[page.evaluate('Board.active()'),2] and not page.locator('dialog[open]').count()
+    assert not rows.count()
+    page.reload()
+    inserts=json.dumps({"cuts":[{"cut":str(i).zfill(3),"scene":str(i),"characters":[f"A{i}","B"]} for i in range(51,39,-1)]})
+    page.evaluate("(args)=>receiveFile(...args)",pending+[inserts])
+    assert page.locator("#board").is_visible() and rows.count()==12
+    assert page.evaluate("p.shots[0].characters[0]")=="A40"
+    page.locator('#manage').click()
+    page.locator('#pasteJson').click()
+    page.locator('#json').fill(inserts)
+    page.locator('#applyJson').click()
+    assert rows.count()==12 and not page.locator('dialog[open]').count()
+    page.locator('[data-tab=out]').click()
+    page.locator('#send').click()
+    assert page.evaluate('JSON.parse(sent)')==[{"order":i+1,"characters":[f"A{i+40}","B"]} for i in range(12)]
     assert not errors, errors
     browser.close()
 print("Phone UI: import, edit, split, remove, gap/end, output equivalence and restart passed.")

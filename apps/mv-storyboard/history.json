@@ -2,6 +2,18 @@
   {
     "app": "mv-storyboard",
     "packageName": "com.stockyandere.mvstoryboard",
+    "versionCode": 13,
+    "versionName": "1.5.4",
+    "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.4.apk",
+    "sha256": "a1554d8bbce162f49446d817e6d507fee120614d7a1bb56410672a9dd23c48dc",
+    "size": 62582,
+    "minSdk": 26,
+    "publishedAt": "2026-12-28T22:47:04Z",
+    "notes": "보드에서 GPT JSON 가져오기를 누르면 파일 선택창이 바로 열려요. 040부터 시작하거나 중간 번호가 빠진 JSON도 빈 컷 없이 가져옵니다. 붙여넣기는 상단 ⋯ 메뉴에서 사용할 수 있어요."
+  },
+  {
+    "app": "mv-storyboard",
+    "packageName": "com.stockyandere.mvstoryboard",
     "versionCode": 12,
     "versionName": "1.5.3",
     "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.3.apk",
