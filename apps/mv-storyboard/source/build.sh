@@ -7,7 +7,8 @@ version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xm
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work"/{classes,dex} dist
-"$tools/aapt2" link -I "$platform" --manifest AndroidManifest.xml -A assets --min-sdk-version 26 --target-sdk-version 32 -o "$work/base.apk"
+"$tools/aapt2" compile --dir res -o "$work/resources.zip"
+"$tools/aapt2" link -I "$platform" --manifest AndroidManifest.xml "$work/resources.zip" -A assets --min-sdk-version 26 --target-sdk-version 32 -o "$work/base.apk"
 java -m jdk.compiler/com.sun.tools.javac.Main -source 8 -target 8 -encoding UTF-8 -cp "$platform" -d "$work/classes" src/*.java
 java -m jdk.jartool/sun.tools.jar.Main cf "$work/classes.jar" -C "$work/classes" .
 "$tools/d8" --min-api 26 --lib "$platform" --output "$work/dex" "$work/classes.jar"

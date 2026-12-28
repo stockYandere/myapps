@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:rotation="-8" android:pivotX="54" android:pivotY="54">
+        <!-- A single alpha mask lets the launcher supply the user's palette. -->
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M35,31 H73 Q78,31 78,36 V68 Q78,72 70,77 H35 Q30,77 30,72 V36 Q30,31 35,31 Z
+            M37,40 H71 Q75,40 75,44 V64 Q75,68 71,68 H37 Q33,68 33,64 V44 Q33,40 37,40 Z
+            M35,33.5 h6 v4 h-6 Z M45.5,33.5 h6 v4 h-6 Z M56.5,33.5 h6 v4 h-6 Z M67,33.5 h6 v4 h-6 Z
+            M35,70.5 h6 v4 h-6 Z M45.5,70.5 h6 v4 h-6 Z M56.5,70.5 h6 v4 h-6 Z" />
+    </group>
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M48,46 Q48,45 50,44.5 L63,41.5 Q66,41 65.7,44 L64.2,58 C63.6,64 53,65 54,59 C54.5,56 58,55 61,56 L61.8,48 L51.5,50.4 L50.7,61 C50,67 39,68 40,62 C40.6,59 44,58 47.2,59 Z
+        M69,38 Q69.4,41 72.1,41.3 Q69.4,41.6 69,44.6 Q68.6,41.6 65.9,41.3 Q68.6,41 69,38 Z" />
+</vector>
