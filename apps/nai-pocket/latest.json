@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 130,
-  "versionName": "0.11.77(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.77R/NAI-Pocket-0.11.77R.apk",
-  "sha256": "156bb11cb14c4d99d7fec322fdc4d116439757261caa6d72f0492a24b3efea97",
+  "versionCode": 131,
+  "versionName": "0.11.78(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.78R/NAI-Pocket-0.11.78R.apk",
+  "sha256": "7da1578197052b4d60b80bae2b586e10abd13e67ea351cc7f927a53bc133018c",
   "size": 5542987,
   "minSdk": 23,
-  "publishedAt": "2026-12-28T04:25:51Z",
-  "notes": "프롬프트 세트의 메인 칸과 확대 편집창에 ‘일괄 수정’을 추가했어요. ‘문구 변경·삭제’에서 no text 같은 태그만 지우거나, ‘현재 내용 복사’로 지금 보고 있는 긍정 또는 부정 한 칸을 전체나 선택한 번호에 적용할 수 있어요. 적용 전 변경 장수를 확인하고, 적용 후에는 세트 상단에서 되돌릴 수 있어요. 캐릭터와 생성 설정은 유지돼요."
+  "publishedAt": "2026-12-28T04:41:21Z",
+  "notes": "메인 화면, 그림 확대, 세트 결과, 이전 그림에서 ‘저장됨’을 다시 눌러 같은 그림을 저장할 수 있어요. 자동저장한 그림도 다시 저장할 수 있고, 저장 중에만 같은 그림의 중복 요청을 막아요."
 }
