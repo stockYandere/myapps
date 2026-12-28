@@ -36,6 +36,11 @@ const Model=(()=>{
 영어 문장 예시
 C1  Mina, the girl with short red hair, smiles shyly as she holds her umbrella out to Yuna at the bus stop.
 C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella, meeting Mina’s gaze.`;
+ // Older projects stored the direction separately. Keep user formatting inside each block.
+ function storyText({story='',direction=''}){
+   if(!direction.trim())return story;
+   return story.trim()?story+'\n\n'+direction:direction
+ }
  function makeRequest(project,uuid,guide=defaultGuide){
    const rows=ordered(project.shots);
    if(!rows.length)fail('먼저 SRT를 가져오거나 컷을 추가하세요.');
@@ -50,8 +55,8 @@ C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella,
    const list=rows.map((r,i)=>String(i+1).padStart(3,'0')+'  '+(r.temporary?'':clock(r.start_ms)+'–'+clock(r.end_ms)+'  ')+(r.lyric.trim().replace(/\s*\n\s*/g,' / ')||'(무가사)'));
    const example=JSON.stringify({request:snapshot.key,cuts:[{cut:"001",scene:"한국어 장면 설명",characters:["C1 프롬프트","C2 프롬프트"]}]});
    const parts=[guide.trim()||defaultGuide];
-   if(project.story.trim())parts.push('전체 스토리\n'+project.story.trim());
-   if(project.direction.trim())parts.push('구간별 연출\n'+project.direction.trim());
+   const story=storyText(project).trim();
+   if(story)parts.push('스토리와 연출\n'+story);
    parts.push('응답 형식\n모든 컷의 scene에는 한국어 장면 설명을, characters에는 해당 컷에 등장하는 인물별 영어 프롬프트를 C1부터 한 명당 문자열 하나씩 순서대로 넣어 줘. 배경만 나오는 컷은 배경을 묘사하는 영어 프롬프트 하나를 넣어 줘. 아래 구조와 요청 코드, 컷 목록의 번호를 유지하고 JSON만 응답해 줘.\n'+example);
    parts.push('컷 목록\n'+list.join('\n'));
    return {snapshot,text:parts.join('\n\n')}
@@ -139,6 +144,6 @@ C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella,
      return {...r,start_ms,end_ms,lyric,temporary:false}
    })
  }
- return {defaultGuide,attachSrt,planImport,makeRequest,slots,timestamp,time,ordered,shot,srt,edits,split,output}
+ return {defaultGuide,storyText,attachSrt,planImport,makeRequest,slots,timestamp,time,ordered,shot,srt,edits,split,output}
 })();
 if(typeof module!=='undefined')module.exports=Model;

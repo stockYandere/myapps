@@ -2,6 +2,18 @@
   {
     "app": "mv-storyboard",
     "packageName": "com.stockyandere.mvstoryboard",
+    "versionCode": 10,
+    "versionName": "1.5.1",
+    "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.1.apk",
+    "sha256": "4f88c3c86e8c3db42aed0a8ac2f6ac285a670e5fb5492ce5e47dbc199f4d8b59",
+    "size": 37601,
+    "minSdk": 26,
+    "publishedAt": "2026-12-28T01:33:56Z",
+    "notes": "기획 탭의 전체 스토리와 구간별 연출을 ‘스토리와 연출’ 한 칸으로 합쳤어요. 기존 내용은 빈 줄로 나눠 이어지고, GPT 요청문에도 한 번씩만 들어가요."
+  },
+  {
+    "app": "mv-storyboard",
+    "packageName": "com.stockyandere.mvstoryboard",
     "versionCode": 9,
     "versionName": "1.5.0",
     "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.0.apk",

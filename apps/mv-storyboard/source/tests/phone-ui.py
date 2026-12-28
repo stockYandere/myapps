@@ -17,13 +17,28 @@ with sync_playwright() as pw:
     remove:id=>{store.removeItem('p:'+id);return true}, copy:t=>window.copied=t,readClipboard:()=>window.copied||'',readPhrases:()=>store.phrases||'[]',savePhrases:t=>(store.phrases=t,true),send:t=>window.sent=t,
     exportJson:(id,title,text)=>window.exported=text,pick:()=>{}}""")
     page.goto((Path(__file__).resolve().parents[1]/"assets/index.html").as_uri())
-    page.locator("#story").fill("결말"); page.locator("#direction").fill("전주 · 회상")
+    assert page.locator("#plan textarea").count()==1
+    assert page.locator("#plan .textTools button").all_text_contents()==["문구","붙여넣기"]
+    # Load a project written by 1.5.0, including the old separate direction field.
+    page.evaluate("Board.save(p.project_id,JSON.stringify({...p,story:'결말',direction:'전주 · 회상'}))")
+    page.reload()
+    combined="결말\n\n전주 · 회상"
+    assert page.locator("#story").input_value()==combined
+    for width,height in [(320,600),(384,790),(412,870),(360,320)]:
+        page.set_viewport_size(dict(width=width,height=height))
+        assert page.evaluate("""['story','editGuide','gpt'].every(id=>{
+          let r=document.getElementById(id).getBoundingClientRect();
+          return r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth && r.height>25})""")
+    page.set_viewport_size(dict(width=384,height=790))
     srt = "\n\n".join(f"{i+1}\n00:{i//60:02}:{i%60:02},000 --> 00:{i//60:02}:{i%60:02},900\n가사 {i}" for i in range(64))
     page.evaluate("(s)=>receiveFile(Board.active(),1,s)",srt)
     rows = page.locator("#rows button:not(.gap)"); assert rows.count()==64
     page.locator('[data-tab=plan]').click()
     page.locator('#gpt').click()
     assert '자연스러운 영어 문장' in page.evaluate('copied')
+    assert page.evaluate('copied').count('스토리와 연출\n'+combined)==1
+    assert page.evaluate('copied').count('전주 · 회상')==1
+    assert 'direction' not in page.evaluate('JSON.parse(Board.read(Board.active()))')
     page.locator('#editGuide').click()
     guide=page.locator('#guide')
     default=guide.input_value()
@@ -53,7 +68,7 @@ with sync_playwright() as pw:
     page.locator('[data-tab=out]').click();page.locator("#send").click();page.locator("#copy").click();page.locator("#export").click()
     assert page.evaluate("JSON.stringify(JSON.parse(exported))===sent && JSON.parse(sent)[0].characters.join('|')==='shot 0|person B|person C' && JSON.parse(sent).length===66 && copied.split('\\n').length===66")
     assert page.evaluate("document.documentElement.scrollHeight<=innerHeight && document.documentElement.scrollWidth<=innerWidth")
-    page.reload();assert page.locator("#board").is_visible();assert page.locator("#story").input_value()=="결말"
+    page.reload();assert page.locator("#board").is_visible();assert page.locator("#story").input_value()==combined
     page.locator('[data-tab=board]').click();assert rows.count()==66 and '수정' in rows.first.inner_text()
     # Copy the live slot, including unsaved edits, and paste at a selected range in C2.
     rows.first.click()
@@ -72,6 +87,13 @@ with sync_playwright() as pw:
     page.locator("#manage").click();page.locator("#create").click()
     page.locator("#entryText").fill("두 번째 프로젝트");page.locator("#acceptEntry").click()
     page.reload()
+    assert page.locator("#story").input_value()==""
+    page.evaluate("Board.save(p.project_id,JSON.stringify({...p,direction:'연출만'}))")
+    page.reload()
+    assert page.locator("#story").input_value()=="연출만"
+    page.locator("#story").fill("")
+    page.reload()
+    assert page.locator("#story").input_value()==""
     page.locator("#story").fill("가끝")
     page.locator("#story").evaluate("(f)=>{f.focus();f.setSelectionRange(1,1)}")
     page.locator(".inputGroup").filter(has=page.locator("#story")).get_by_role("button",name="문구",exact=True).click()

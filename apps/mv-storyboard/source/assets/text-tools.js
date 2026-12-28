@@ -55,7 +55,7 @@ function tool(label,action){
  button.onpointerdown=e=>e.preventDefault();
  button.onclick=()=>run(action);return button
 }
-for(const id of ['story','direction','guide','lyric','scene','prompt','start','end','json','entryText']){
+for(const id of ['story','guide','lyric','scene','prompt','start','end','json','entryText']){
  const field=$(id),bar=el('div','','textTools');
  if(id==='prompt')bar.append(tool('전체 복사',()=>Board.copy(field.value)));
  bar.append(tool('문구',()=>openPhrases(field)),tool('붙여넣기',()=>paste(field)));

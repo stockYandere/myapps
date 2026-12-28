@@ -1,14 +1,14 @@
 <!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'"><title>MV Storyboard</title><link rel="stylesheet" href="board.css"></head><body>
 <header><span class="brand">MV Storyboard</span><select id="projects" aria-label="프로젝트 선택"></select><button id="manage" aria-label="프로젝트 관리">⋯</button></header>
 <main>
-<section id="plan"><div class="title"><h1>기획</h1><button id="loadSrt">SRT 가져오기</button></div><label class="grow">전체 스토리<textarea id="story" placeholder="어떻게 시작하고 끝나는 이야기인가요?"></textarea></label><label class="grow">구간별 연출<textarea id="direction" placeholder="전주 · 1절 · 후렴 · 엔딩"></textarea></label><div class="actions requestActions"><button id="editGuide">요청문 수정</button><button class="primary" id="gpt">GPT 요청문 복사</button></div></section>
+<section id="plan"><div class="title"><h1>기획</h1><button id="loadSrt">SRT 가져오기</button></div><label class="grow">스토리와 연출<textarea id="story" placeholder="전체 이야기와 구간별로 원하는 장면, 색감, 구도를 자유롭게 적어 주세요."></textarea></label><div class="actions requestActions"><button id="editGuide">요청문 수정</button><button class="primary" id="gpt">GPT 요청문 복사</button></div></section>
 <section id="board" hidden><div class="title"><h1>컷 보드 <small id="count"></small></h1><button id="import">GPT JSON 가져오기</button></div>
 <div class="toolbar"><button id="gaps" aria-pressed="false">공백 표시</button><button id="add">＋ 컷 추가</button></div><div id="rows" class="scroll"></div></section>
 <section id="out" hidden><div class="title"><h1>출력</h1><small id="ready"></small></div><div id="preview" class="scroll"></div><button id="send" class="primary">NAI Pocket으로 보내기</button><div class="actions"><button id="copy">전체 복사</button><button id="export">JSON 내보내기</button></div></section>
 </main><nav><button data-tab="plan">기획</button><button data-tab="board">보드</button><button data-tab="out">출력</button></nav>
 <dialog id="guideBox" aria-labelledby="guideTitle">
 <div class="title"><h2 id="guideTitle">GPT 요청문 수정</h2><button id="closeGuide">닫기</button></div>
-<p>모든 프로젝트에 공통으로 적용돼요. 스토리, 구간별 연출, 가사, 컷 번호와 응답 형식은 복사할 때 자동으로 붙어요.</p>
+<p>모든 프로젝트에 공통으로 적용돼요. 스토리와 연출, 가사, 컷 번호와 응답 형식은 복사할 때 자동으로 붙어요.</p>
 <label class="grow">공통 요청문<textarea id="guide" spellcheck="false"></textarea></label>
 <div class="actions"><button id="resetGuide">기본값 복원</button><button id="saveGuide" class="primary">저장</button></div>
 </dialog>

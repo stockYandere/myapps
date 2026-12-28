@@ -22,6 +22,13 @@ const ties=[{start_ms:0,id:2},{start_ms:0,id:1}];assert.deepEqual(m.ordered(ties
 console.log('64 SRT cues, GPT merge, atomic validation, split IDs, ordering, empty prompts passed');
 const board={story:'식당 가는 길',direction:'후렴',shots:[{shot_id:'stable-A',lyric:'우리 지금부터 시작이야',start_ms:4715,end_ms:8473},{shot_id:'stable-B',lyric:'',start_ms:8500,end_ms:11300}]};
 const req=m.makeRequest(board,()=> 'demo-key');
+assert.equal(m.storyText({}),'');
+assert.equal(m.storyText({story:'내용\n',direction:'  '}),'내용\n');
+assert.equal(m.storyText({story:' ',direction:'연출만'}),'연출만');
+assert.equal(m.storyText({story:'첫 줄\n둘째 줄',direction:'1절\n후렴'}),'첫 줄\n둘째 줄\n\n1절\n후렴');
+assert(req.text.includes('스토리와 연출\n식당 가는 길\n\n후렴\n\n응답 형식'));
+assert.equal(m.makeRequest({shots:board.shots,story:m.storyText(board)},()=> 'demo-key').text,req.text);
+assert(!m.makeRequest({shots:board.shots},uuid).text.includes('스토리와 연출\n'));
 assert(req.text.includes('001  0:05–0:08  우리 지금부터 시작이야'));
 assert(req.text.includes('002  0:09–0:11  (무가사)'));
 assert(!req.text.includes('stable-A')&&!req.text.includes('start_ms'));

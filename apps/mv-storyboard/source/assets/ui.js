@@ -5,7 +5,7 @@ let p,tab='plan',edit=null,isNew=false,showGaps=false,slotIndex=0;
 function save(){if(!Board.save(p.project_id,JSON.stringify(p)))throw Error('저장 실패 · 기기 저장 공간을 확인하세요.')}
 function run(fn){try{fn()}catch(e){alert(e.message)}}
 function click(id,fn){$(id).onclick=()=>run(fn)}
-function empty(title){return {schema_version:1,project_id:uuid(),title,story:'',direction:'',shots:[]}}
+function empty(title){return {schema_version:1,project_id:uuid(),title,story:'',shots:[]}}
 function projects(){return JSON.parse(Board.list())}
 function refreshProjects(){
  $('projects').options.length=0;for(const [id,title] of projects())$('projects').add(new Option(title,id));
@@ -13,7 +13,9 @@ function refreshProjects(){
 }
 function openProject(id){
  const next=id?JSON.parse(Board.read(id)):empty('첫 프로젝트');
- p=next;if(!id)save();refreshProjects();$('story').value=p.story;$('direction').value=p.direction;show(p.shots.length?'board':'plan')
+ next.story=Model.storyText(next);
+ delete next.direction;
+ p=next;if(!id)save();refreshProjects();$('story').value=p.story;show(p.shots.length?'board':'plan')
 }
 function show(t){tab=t;for(const key of ['plan','board','out'])$(key).hidden=key!==t;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t!=='plan')render()
@@ -87,7 +89,7 @@ click('add',()=>{const a=p.shots.reduce((end,r)=>Math.max(end,r.end_ms),0);openE
 click('create',()=>{$('projectMenu').close();askText('새 프로젝트 이름','',title=>{if(!title.trim())throw Error('이름을 입력하세요.');const old=p;p=empty(title.trim());try{save()}catch(e){p=old;throw e}openProject(p.project_id)})});
 click('removeProject',()=>{$('projectMenu').close();if(!confirm('「'+p.title+'」 프로젝트 전체를 삭제할까요?'))return;if(!Board.remove(p.project_id))throw Error('삭제 실패');openProject((projects()[0]||[])[0])});
 $('projects').onchange=()=>run(()=>{try{openProject($('projects').value)}catch(e){refreshProjects();throw e}});
-for(const k of ['story','direction'])$(k).oninput=()=>run(()=>{p[k]=$(k).value;save()});
+$('story').oninput=()=>run(()=>{p.story=$('story').value;save()});
 click('loadSrt',()=>Board.pick(p.project_id,1));
 function currentGuide(){return Board.readGuide()||Model.defaultGuide}
 let originalGuide='';
