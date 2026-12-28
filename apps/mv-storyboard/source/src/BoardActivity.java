@@ -18,12 +18,20 @@ public class BoardActivity extends Activity {
     File projects;
     final String action="com.stockyandere.mvstoryboard.IMPORT_PROMPTS";
     String pendingId;
+    // Activity state survives recreation, but never carries over to a new launch.
+    volatile String currentId="";
+    private final BackExit backExit=new BackExit();
+    private android.widget.Toast exitHint;
     int request;
     public void onCreate(Bundle state) {
         super.onCreate(state);
         projects = new File(getFilesDir(),"projects");
         projects.mkdirs();
-        if(state!=null){pendingId=state.getString("id");request=state.getInt("request");}
+        if(state!=null){
+            pendingId=state.getString("id");
+            request=state.getInt("request");
+            currentId=state.getString("currentId","");
+        }
         getWindow().setStatusBarColor(0xff101316);
         getWindow().setNavigationBarColor(0xff101316);
         updates=new AppUpdate(this);
@@ -44,13 +52,35 @@ public class BoardActivity extends Activity {
         web.loadUrl("file:///android_asset/index.html");
     }
     @Override protected void onResume(){super.onResume();updates.resume();}
-    @Override protected void onPause(){updates.pause();super.onPause();}
+    private void cancelExit(){
+        backExit.reset();
+        if(exitHint!=null){exitHint.cancel();exitHint=null;}
+    }
+    @Override protected void onPause(){cancelExit();updates.pause();super.onPause();}
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent event){
+        if(event.getActionMasked()==android.view.MotionEvent.ACTION_UP)cancelExit();
+        return super.dispatchTouchEvent(event);
+    }
     @Override public void onBackPressed(){
+        final long pressedAt=android.os.SystemClock.elapsedRealtime();
         web.evaluateJavascript("typeof handleBack==='function' && handleBack()", handled->{
-            if(!"true".equals(handled))BoardActivity.super.onBackPressed();
+            if(isFinishing() || isDestroyed() || !hasWindowFocus())return;
+            if("true".equals(handled)){cancelExit();return;}
+            if(backExit.press(pressedAt)){
+                cancelExit();
+                finishAndRemoveTask();
+            }else{
+                exitHint=android.widget.Toast.makeText(this,"한 번 더 누르면 종료됩니다.",android.widget.Toast.LENGTH_SHORT);
+                exitHint.show();
+            }
         });
     }
-    protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putString("id",pendingId);b.putInt("request",request);}
+    @Override protected void onSaveInstanceState(Bundle b){
+        super.onSaveInstanceState(b);
+        b.putString("id",pendingId);
+        b.putInt("request",request);
+        b.putString("currentId",currentId);
+    }
     AtomicFile project(String id) {
         if(!id.matches("[a-f0-9-]{36}"))throw new IllegalArgumentException();
         return new AtomicFile(new File(projects,id+".json"));
@@ -68,8 +98,8 @@ public class BoardActivity extends Activity {
     }
     public class Bridge{
         @JavascriptInterface public String uuid(){return UUID.randomUUID().toString();}
-        @JavascriptInterface public String active(){return getPreferences(0).getString("active","");}
-        @JavascriptInterface public void select(String id){getPreferences(0).edit().putString("active",id).apply();}
+        @JavascriptInterface public String active(){return currentId;}
+        @JavascriptInterface public void select(String id){currentId=id;}
         @JavascriptInterface public String list(){
             JSONArray arr=new JSONArray();
             String[] names=projects.list();

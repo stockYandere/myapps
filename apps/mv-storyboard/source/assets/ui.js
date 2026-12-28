@@ -2,20 +2,40 @@
 const $=id=>document.getElementById(id);
 const uuid=()=>Board.uuid();
 let p,tab='plan',edit=null,isNew=false,showGaps=false,slotIndex=0;
-function save(){if(!Board.save(p.project_id,JSON.stringify(p)))throw Error('저장 실패 · 기기 저장 공간을 확인하세요.')}
+function autoTitle(){
+ const used=new Set(Array.from($('projects').options,option=>option.text));
+ const now=new Date(),pad=v=>String(v).padStart(2,'0');
+ const base=(now.getMonth()+1)+'월 '+now.getDate()+'일 '+pad(now.getHours())+'시 '+pad(now.getMinutes())+'분';
+ let title=base;
+ for(let i=2;used.has(title);i++)title=base+' ('+i+')';
+ return title
+}
+function save(){
+ // An unnamed starter is only materialized after the first real edit or import.
+ const first=!p.title;
+ if(first&&!p.story.trim()&&!p.shots.length)return;
+ const data=first?{...p,title:autoTitle()}:p;
+ if(!Board.save(p.project_id,JSON.stringify(data)))throw Error('저장 실패 · 기기 저장 공간을 확인하세요.');
+ if(first){p.title=data.title;refreshProjects()}
+}
 function run(fn){try{fn()}catch(e){alert(e.message)}}
 function click(id,fn){$(id).onclick=()=>run(fn)}
-function empty(title){return {schema_version:1,project_id:uuid(),title,story:'',shots:[]}}
+function empty(title,id=uuid()){return {schema_version:1,project_id:id,title,story:'',shots:[]}}
 function projects(){return JSON.parse(Board.list())}
 function refreshProjects(){
- $('projects').options.length=0;for(const [id,title] of projects())$('projects').add(new Option(title,id));
+ $('projects').options.length=0;
+ if(!p.title)$('projects').add(new Option('새 프로젝트',p.project_id));
+ for(const [id,title] of projects())$('projects').add(new Option(title,id));
+ $('removeProject').hidden=!p.title;
  $('projects').value=p.project_id;Board.select(p.project_id);
 }
 function openProject(id){
- const next=id?JSON.parse(Board.read(id)):empty('첫 프로젝트');
+ // A restored blank project needs the original ID for pending file-picker results.
+ const raw=id?Board.read(id):'';
+ const next=raw?JSON.parse(raw):empty('',id||uuid());
  next.story=Model.storyText(next);
  delete next.direction;
- p=next;if(!id)save();refreshProjects();$('story').value=p.story;show(p.shots.length?'board':'plan')
+ p=next;refreshProjects();$('story').value=p.story;show(p.shots.length?'board':'plan')
 }
 function show(t){tab=t;for(const key of ['plan','board','out'])$(key).hidden=key!==t;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t!=='plan')render()
@@ -87,7 +107,7 @@ click('split',()=>{const r=draft();askText('분할 시각',Model.time(Math.floor
 click('deleteShot',()=>{if(confirm('선택한 컷을 삭제할까요?')){commit(p.shots.filter(r=>r.shot_id!==edit.shot_id));$('editor').close()}});
 click('add',()=>{const a=p.shots.reduce((end,r)=>Math.max(end,r.end_ms),0);openEdit(Model.shot(uuid,a,a+3000),true)});
 click('create',()=>{$('projectMenu').close();askText('새 프로젝트 이름','',title=>{if(!title.trim())throw Error('이름을 입력하세요.');const old=p;p=empty(title.trim());try{save()}catch(e){p=old;throw e}openProject(p.project_id)})});
-click('removeProject',()=>{$('projectMenu').close();if(!confirm('「'+p.title+'」 프로젝트 전체를 삭제할까요?'))return;if(!Board.remove(p.project_id))throw Error('삭제 실패');openProject((projects()[0]||[])[0])});
+click('removeProject',()=>{$('projectMenu').close();if(!confirm('「'+p.title+'」 프로젝트 전체를 삭제할까요?'))return;if(!Board.remove(p.project_id))throw Error('삭제 실패');openProject()});
 $('projects').onchange=()=>run(()=>{try{openProject($('projects').value)}catch(e){refreshProjects();throw e}});
 $('story').oninput=()=>run(()=>{p.story=$('story').value;save()});
 click('loadSrt',()=>Board.pick(p.project_id,1));
@@ -145,6 +165,6 @@ click('copy',()=>Board.copy(Model.output(p.shots).map(x=>x.characters.map((t,i)=
 click('export',()=>Board.exportJson(p.project_id,p.title,JSON.stringify(Model.output(p.shots),null,2)));
 click('send',()=>{const rows=Model.output(p.shots);if(rows.length>200)throw Error('NAI Pocket 세트당 최대 200컷입니다.');Board.send(JSON.stringify(rows))});
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
-run(()=>{const list=projects(),active=Board.active();openProject((list.find(([id])=>id===active)||list[0]||[])[0])});
+run(()=>openProject(Board.active()));
 
 function handleBack(){if($('phraseBox').open){$('phraseBox').close();return true}if($('guideBox').open){closeGuide();return true}if($('quickEntry').open){$('quickEntry').close();return true}if($('projectMenu').open){$('projectMenu').close();return true}if($('editor').open){closeEditor();return true}if($('importBox').open){$('importBox').close();return true}return false}

@@ -19,8 +19,23 @@ with sync_playwright() as pw:
     page.goto((Path(__file__).resolve().parents[1]/"assets/index.html").as_uri())
     assert page.locator("#plan textarea").count()==1
     assert page.locator("#plan .textTools button").all_text_contents()==["문구","붙여넣기"]
+    def cold_start():
+        # Closing the task drops the Activity-scoped ID but keeps all saved projects.
+        page.evaluate("localStorage.removeItem('active')")
+        page.reload()
+        assert page.locator("#plan").is_visible()
+        assert page.locator("#story").input_value()==""
+        assert page.locator("#projects option:checked").inner_text()=="새 프로젝트"
+        assert page.evaluate("p.shots.length===0 && !p.gpt_request")
+        assert page.locator("#removeProject").is_hidden()
+        return page.evaluate("Board.active()")
+
+    initial=page.evaluate("Board.active()")
+    page.locator("#story").fill("   ")
+    assert cold_start()!=initial
+    assert page.evaluate("projects().length")==0
     # Load a project written by 1.5.0, including the old separate direction field.
-    page.evaluate("Board.save(p.project_id,JSON.stringify({...p,story:'결말',direction:'전주 · 회상'}))")
+    page.evaluate("Board.save(p.project_id,JSON.stringify({...p,title:'첫 프로젝트',story:'결말',direction:'전주 · 회상'}))")
     page.reload()
     combined="결말\n\n전주 · 회상"
     assert page.locator("#story").input_value()==combined
@@ -117,6 +132,47 @@ with sync_playwright() as pw:
     assert page.evaluate('copied').startswith(default)
     page.locator('#manage').click();page.locator('#checkUpdate').click()
     assert page.evaluate('checked')
+    prior=page.evaluate("Board.active()")
+    count=page.evaluate("projects().length")
+    assert count==2
+    starter=cold_start()
+    assert starter!=prior and page.evaluate("projects().length")==count
+    page.locator("#projects").select_option(prior)
+    assert page.locator("#story").input_value()=="가"+original+"끝"
+    assert rows.count()==1
+    assert page.evaluate("projects().length")==count
+
+    # Recreation while selecting an SRT must keep the in-flight project ID.
+    starter=cold_start()
+    page.reload()
+    assert page.evaluate("Board.active()")==starter
+    page.evaluate(r"(id)=>receiveFile(id,1,'1\n00:00:00,000 --> 00:00:02,000\n한 줄')",starter)
+    assert page.locator("#board").is_visible() and rows.count()==1
+    assert page.evaluate("projects().length")==count+1
+    assert page.evaluate("JSON.parse(Board.read(Board.active())).shots[0].lyric")=="한 줄"
+    title=page.locator("#projects option:checked").inner_text()
+    assert title and title!="새 프로젝트"
+
+    written=cold_start()
+    page.locator("#story").fill("새로운 이야기")
+    assert page.evaluate("projects().length")==count+2
+    assert page.locator("#projects option:checked").inner_text()!=title
+    page.reload()
+    assert page.locator("#story").input_value()=="새로운 이야기"
+    cold_start()
+    page.locator("#projects").select_option(written)
+    assert page.locator("#story").input_value()=="새로운 이야기"
+    cold_start()
+    page.evaluate("receiveFile(Board.active(),2,JSON.stringify({cuts:[{cut:'001',scene:'첫 장면',characters:['X']}]}))")
+    assert page.evaluate("projects().length")==count+3
+    assert page.evaluate("p.shots[0].scene")=="첫 장면"
+    cold_start()
+    page.locator('[data-tab=board]').click()
+    page.locator('#add').click()
+    page.locator('#lyric').fill("직접 쓴 가사")
+    page.locator('#apply').click()
+    assert page.evaluate("projects().length")==count+4
+    assert page.evaluate("p.shots[0].lyric")=="직접 쓴 가사"
     assert not errors, errors
     browser.close()
 print("Phone UI: import, edit, split, remove, gap/end, output equivalence and restart passed.")

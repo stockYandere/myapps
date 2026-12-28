@@ -1,12 +1,12 @@
 {
   "app": "mv-storyboard",
   "packageName": "com.stockyandere.mvstoryboard",
-  "versionCode": 11,
-  "versionName": "1.5.2",
-  "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.2.apk",
-  "sha256": "1ef38d1c9d72e2952fe21f0f0ddfeb271a1dc5eb604245624664ee167a6f04a7",
+  "versionCode": 12,
+  "versionName": "1.5.3",
+  "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.3.apk",
+  "sha256": "e874025184811e715abcded370e80777b1cbd369f933ae8cd8c47b2a6598b2e5",
   "size": 62582,
   "minSdk": 26,
-  "publishedAt": "2026-12-28T01:52:50Z",
-  "notes": "MV Storyboard 전용 앱 아이콘을 추가했어요. 연두색 필름 안에 음표를 담았고, 지원하는 홈 화면에서는 테마에 맞춰 단색으로도 표시돼요."
+  "publishedAt": "2026-12-28T02:02:58Z",
+  "notes": "뒤로가기를 2초 안에 두 번 눌러 종료한 뒤 다시 실행하면 빈 기획 화면이 열려요. 내용을 입력하거나 파일을 가져올 때 자동 저장하고, 기존 작업은 상단 목록에 유지해요."
 }
