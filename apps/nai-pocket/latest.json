@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 129,
-  "versionName": "0.11.76(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.76R/NAI-Pocket-0.11.76R.apk",
-  "sha256": "5975a9f83b5daefa8a5aeed2bd18048f3c6b2fef26b4a0892aab4a408e0839b8",
-  "size": 5538891,
+  "versionCode": 130,
+  "versionName": "0.11.77(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.77R/NAI-Pocket-0.11.77R.apk",
+  "sha256": "156bb11cb14c4d99d7fec322fdc4d116439757261caa6d72f0492a24b3efea97",
+  "size": 5542987,
   "minSdk": 23,
-  "publishedAt": "2026-12-27T19:51:55Z",
-  "notes": "다른 앱을 볼 때 프롬프트 세트가 다음 장에서 멈추는 문제를 수정했어요. 다음 장과 오류 재시도를 안드로이드에서 예약하고, 중단 전 예약이 새 작업에 영향을 주지 않도록 했어요. 배터리 제한이 켜져 있으면 세트를 시작할 때 안내해요."
+  "publishedAt": "2026-12-28T04:25:51Z",
+  "notes": "프롬프트 세트의 메인 칸과 확대 편집창에 ‘일괄 수정’을 추가했어요. ‘문구 변경·삭제’에서 no text 같은 태그만 지우거나, ‘현재 내용 복사’로 지금 보고 있는 긍정 또는 부정 한 칸을 전체나 선택한 번호에 적용할 수 있어요. 적용 전 변경 장수를 확인하고, 적용 후에는 세트 상단에서 되돌릴 수 있어요. 캐릭터와 생성 설정은 유지돼요."
 }
