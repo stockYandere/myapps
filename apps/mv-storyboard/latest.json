@@ -1,12 +1,12 @@
 {
   "app": "mv-storyboard",
   "packageName": "com.stockyandere.mvstoryboard",
-  "versionCode": 14,
-  "versionName": "1.5.5",
-  "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.5.apk",
-  "sha256": "c5f1fd52d9c651f1f640797483f2704235e2c89bddbffd06176b33fcd20b2b83",
+  "versionCode": 15,
+  "versionName": "1.5.6",
+  "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.6.apk",
+  "sha256": "8322ba1b0530c008bc6559e4be762f90797f8d7efc449042ddae55ec4db136c7",
   "size": 66678,
   "minSdk": 26,
-  "publishedAt": "2026-12-29T07:35:54Z",
-  "notes": "MVTool 음악 연출을 바로 받거나 기획 탭에서 연출 JSON을 열 수 있습니다. 가사별 분할·등장 순서가 GPT 요청문에 포함되고, 응답을 그림 번호로 연결해 NAI Pocket으로 보냅니다. 연동은 MVTool 0.1.29 및 NAI Pocket 0.11.79(R) 이상에서 지원합니다."
+  "publishedAt": "2026-12-29T08:05:13Z",
+  "notes": "음악 연출 없이도 자막과 컷 시간을 NAI Pocket으로 보내고 새 MVTool 편집본에서 열 수 있습니다. NAI Pocket 0.11.80(R) 및 MVTool 0.1.30 이상을 사용하세요."
 }

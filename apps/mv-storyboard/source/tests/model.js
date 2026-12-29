@@ -9,6 +9,9 @@ const input=shots.map((r,i)=>({shot_id:r.shot_id,scene:'장면 '+i,prompt:'shot 
 const changes=m.edits('\x60\x60\x60json\n'+JSON.stringify(input)+'\n\x60\x60\x60',shots);
 shots.forEach(r=>Object.assign(r,changes.get(r.shot_id)));
 assert.deepEqual(m.output(shots).map(r=>r.characters[0]),Array.from({length:64},(_,i)=>'shot '+i+' wide'));
+assert.deepEqual(m.output(shots)[0].cue,{start_ms:1500,end_ms:4500,text:'가사 0\n두 번째 줄'});
+assert.equal(m.output([{...shots[0],temporary:true}])[0].cue,undefined);
+assert.deepEqual(m.output([{...shots[0],lyric:''}])[0].cue,{start_ms:1500,end_ms:4500,text:''});
 const original=JSON.stringify(shots);
 for(const invalid of ['[',JSON.stringify([...input,input[0]]),JSON.stringify([{shot_id:'unknown',scene:'',prompt:''}]),JSON.stringify([{...input[0],prompt:5}])])assert.throws(()=>m.edits(invalid,shots));
 assert.equal(m.edits(JSON.stringify([input[0]]),shots).size,1);assert.equal(JSON.stringify(shots),original);

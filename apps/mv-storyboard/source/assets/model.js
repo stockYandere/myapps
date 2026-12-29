@@ -208,7 +208,10 @@ C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella,
        return clean
      });
      if(r.mv)return {order:i+1,plan_id:r.mv.plan,frame_id:r.mv.id,characters:characters.filter(Boolean)};
-     return {order:i+1,characters}
+     const entry={order:i+1,characters};
+     // GPT-only placeholders are sequence numbers, never real millisecond timestamps.
+     if(!r.temporary)entry.cue={start_ms:r.start_ms,end_ms:r.end_ms,text:r.lyric||''};
+     return entry
    })
 
  }
