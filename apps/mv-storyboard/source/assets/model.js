@@ -68,7 +68,7 @@ C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella,
      end=g.end_ms;
    }
    return {schema_version:1,project_id:uuid(),title:(typeof data.title==='string'&&data.title.trim()||'MVTool 연출').slice(0,120),
-     story:'',shots,mvPlan:data.plan_id,frameSize:[Number(data.width)||1920,Number(data.height)||1080]};
+     story:'',shots,mvPlan:data.plan_id};
  }
  function linkedRequest(project,uuid,guide,rows){
    const ids=rows.map(r=>r.shot_id);
@@ -77,9 +77,9 @@ C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella,
    const example=JSON.stringify({request:snapshot.key,cuts:[{frame_id:rows[0].mv.id,scene:'한국어 장면 설명',characters:['English prompt for C1']}]});
    const list=rows.map(r=>[r.mv.id,time(r.start_ms)+'–'+time(r.end_ms),r.mv.note,(r.lyric||r.section).replace(/\n/g,' / ')].join('  '));
    return {snapshot,text:[guide.trim()||defaultGuide,storyText(project).trim(),
-     'MVTool 연출 · '+project.frameSize.join('×')+' · 총 '+rows.length+'장',
-     '그림 번호마다 독립된 그림 한 장을 작성해 줘. 같은 가사에 여러 번호가 있어도 모두 필요해. 분할선, 콜라주, 숫자, 글자는 그림에 넣지 마. 좌우·대각선 분할은 세로로 좁은 칸, 상하 분할은 가로로 긴 칸에 맞춰 피사체가 잘리지 않게 중앙에 두고, 인물의 시선과 행동이 옆 칸과 이어지게 해 줘. 순차 교체는 시간에 따른 변화로 표현해 줘.',
-     '응답은 아래 구조의 JSON 파일 하나로 줘. request와 frame_id를 그대로 쓰고, scene은 한국어, characters는 등장인물 한 명당 자연스러운 영어 문장 하나로 작성해 줘. 배경만 나오면 배경 영어 프롬프트 하나를 써 줘. 시간과 구도는 수정하지 마.\n'+example,
+     'MVTool 연출 · 총 '+rows.length+'장',
+     '그림 번호마다 독립된 그림 한 장을 작성해 줘. 같은 가사에 여러 번호가 있어도 모두 필요해. 분할선, 콜라주, 숫자, 글자는 그림에 넣지 마. 분할 장면은 등장 순서에 맞춰 인물의 시선과 행동이 이어지게 해 줘. 순차 교체는 시간에 따른 변화로 표현해 줘.',
+     '응답은 아래 구조의 JSON 파일 하나로 줘. request와 frame_id를 그대로 쓰고, scene은 한국어, characters는 등장인물 한 명당 자연스러운 영어 문장 하나로 작성해 줘. 배경만 나오면 배경 영어 프롬프트 하나를 써 줘. 시간, 분할 방식, 등장 순서는 유지해 줘.\n'+example,
      list.join('\n')].filter(Boolean).join('\n\n')}
  }
  function linkedImport(data,project){

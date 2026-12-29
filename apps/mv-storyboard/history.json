@@ -2,6 +2,18 @@
   {
     "app": "mv-storyboard",
     "packageName": "com.stockyandere.mvstoryboard",
+    "versionCode": 16,
+    "versionName": "1.5.7",
+    "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.7.apk",
+    "sha256": "6500c32f0e3e4e679e9ab28a43068854ae4ea7949e04a41101e9bbc0cce43b51",
+    "size": 66678,
+    "minSdk": 26,
+    "publishedAt": "2026-12-29T14:59:55Z",
+    "notes": "MVTool 연동 요청문에서 해상도와 가로·세로 구도, 중앙 배치 지시를 제거했습니다. 분할 방식과 등장 순서는 유지하며 그림 크기는 Pocket 설정을 사용합니다."
+  },
+  {
+    "app": "mv-storyboard",
+    "packageName": "com.stockyandere.mvstoryboard",
     "versionCode": 15,
     "versionName": "1.5.6",
     "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.6.apk",

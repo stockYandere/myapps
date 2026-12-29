@@ -1,12 +1,12 @@
 {
   "app": "mv-storyboard",
   "packageName": "com.stockyandere.mvstoryboard",
-  "versionCode": 15,
-  "versionName": "1.5.6",
-  "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.6.apk",
-  "sha256": "8322ba1b0530c008bc6559e4be762f90797f8d7efc449042ddae55ec4db136c7",
+  "versionCode": 16,
+  "versionName": "1.5.7",
+  "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.7.apk",
+  "sha256": "6500c32f0e3e4e679e9ab28a43068854ae4ea7949e04a41101e9bbc0cce43b51",
   "size": 66678,
   "minSdk": 26,
-  "publishedAt": "2026-12-29T08:05:13Z",
-  "notes": "음악 연출 없이도 자막과 컷 시간을 NAI Pocket으로 보내고 새 MVTool 편집본에서 열 수 있습니다. NAI Pocket 0.11.80(R) 및 MVTool 0.1.30 이상을 사용하세요."
+  "publishedAt": "2026-12-29T14:59:55Z",
+  "notes": "MVTool 연동 요청문에서 해상도와 가로·세로 구도, 중앙 배치 지시를 제거했습니다. 분할 방식과 등장 순서는 유지하며 그림 크기는 Pocket 설정을 사용합니다."
 }
