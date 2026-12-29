@@ -50,6 +50,29 @@ public class BoardActivity extends Activity {
         web.addJavascriptInterface(new Bridge(),"Board");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+        if(state==null)readDirection(getIntent());
+    }
+    private void readDirection(Intent input){
+        if(input==null||!"com.stockyandere.mvstoryboard.IMPORT_DIRECTION".equals(input.getAction()))return;
+        Uri uri=input.getData();
+        if(uri==null||!"content".equals(uri.getScheme())||!"io.github.stockyandere.mvtool.updates".equals(uri.getAuthority())
+            ||uri.getPathSegments().size()!=2||!"direction".equals(uri.getPathSegments().get(0)))return;
+        new Thread(()->{
+            try(InputStream in=getContentResolver().openInputStream(uri);ByteArrayOutputStream out=new ByteArrayOutputStream()){
+                if(in==null)throw new IOException();
+                byte[] bytes=new byte[8192];int count;
+                while((count=in.read(bytes))!=-1){
+                    if(out.size()+count>12*1024*1024)throw new IOException();
+                    out.write(bytes,0,count);
+                }
+                String raw=out.toString("UTF-8");
+                runOnUiThread(()->{
+                    if(isDestroyed()||isFinishing())return;
+                    callback="receiveDirection("+JSONObject.quote(raw)+")";
+                    deliverResult();
+                });
+            }catch(Exception e){runOnUiThread(()->note("연출 파일을 열지 못했어요. MVTool에서 JSON을 저장한 뒤 기획 탭에서 열어 주세요."));}
+        },"MVToolDirection").start();
     }
     @Override protected void onResume(){super.onResume();updates.resume();}
     private void cancelExit(){
@@ -131,7 +154,7 @@ public class BoardActivity extends Activity {
             return getPreferences(0).edit().putString("shared_phrases",data).commit();
         }
         @JavascriptInterface public void copy(String s){runOnUiThread(()->{((android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("MV Storyboard",s));note("복사했습니다.");});}
-        @JavascriptInterface public void pick(String id,int type){if(type!=1&&type!=2)return;runOnUiThread(()->{
+        @JavascriptInterface public void pick(String id,int type){if(type!=1&&type!=2&&type!=4)return;runOnUiThread(()->{
             Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
             pendingId=id;request=type;try{startActivityForResult(i,type);}catch(ActivityNotFoundException e){note("파일 선택기를 열 수 없습니다.");}
         });}
@@ -145,6 +168,11 @@ public class BoardActivity extends Activity {
             try{
                 final String receiver = "com.example.novelaiaccount.r";
                 android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(receiver, 0);
+                if (info.versionCode < 132 && new JSONArray(json).getJSONObject(0).has("plan_id")) {
+                    note("연출 연동에는 NAI Pocket(R) 0.11.79 이상이 필요합니다.");
+                    return;
+                }
+                if(json.getBytes(StandardCharsets.UTF_8).length>12*1024*1024){note("전송 용량이 12 MB를 초과했어요.");return;}
                 if (info.versionCode < 104) {
                     note("캐릭터 슬롯으로 보내려면 NAI Pocket(R)을 0.11.52 이상으로 업데이트하세요.");
                     return;

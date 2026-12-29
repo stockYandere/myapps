@@ -41,8 +41,63 @@ C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella,
    if(!direction.trim())return story;
    return story.trim()?story+'\n\n'+direction:direction
  }
+ const layouts={cut:'순차 교체',columns:'좌우 분할',rows:'상하 분할',diagonal:'대각선 분할',grid:'격자 분할'};
+ function direction(data,uuid){
+   if(!data||data.format!=='mvtool.direction.v1'||!/^\d{10,18}-[0-9a-f]{24}$/.test(data.plan_id)||
+      !Array.isArray(data.groups)||!data.groups.length||data.groups.length>1000)fail('MVTool 연출 파일을 확인하세요.');
+   const shots=[],ids=new Set();
+   let end=0;
+   for(const g of data.groups){
+     if(!g||!Number.isSafeInteger(g.start_ms)||g.start_ms<end||!Number.isSafeInteger(g.end_ms)||g.end_ms<=g.start_ms||
+       !Array.isArray(g.frames)||!g.frames.length||typeof g.lyric!=='string'||typeof g.label!=='string'||
+       !Object.prototype.hasOwnProperty.call(layouts,g.layout))fail('연출 시간이나 구도가 잘못되었습니다.');
+     const n=g.frames.length;
+     if((g.layout!=='cut'&&(n<2||n>6))||(g.layout==='grid'&&n!==4&&n!==6)||shots.length+n>1000)fail('그림 수를 확인하세요.');
+     let before=g.start_ms-1;
+     g.frames.forEach((f,i)=>{
+       if(!f||typeof f.id!=='string'||!/^([0-9]{3,6}|I\d{1,4})-([A-Z]|\d{1,4})$/.test(f.id)||ids.has(f.id)||
+          !Number.isSafeInteger(f.at_ms)||f.at_ms<=before||f.at_ms>=g.end_ms||(!i&&f.at_ms!==g.start_ms))fail('중복 그림 번호 또는 잘못된 등장 시간입니다.');
+       before=f.at_ms;ids.add(f.id);
+       const r=shot(uuid,f.at_ms,g.layout==='cut'&&i+1<n?g.frames[i+1].at_ms:g.end_ms,g.lyric);
+       if(!g.lyric){r.section=g.label;r.instrumental=true}
+       const pos=g.layout==='rows'?'위에서':g.layout==='grid'?'왼쪽 위부터 행 순서로':g.layout==='cut'?'순서상':'왼쪽에서';
+       const note=n===1?'전체 화면':layouts[g.layout]+' '+(i+1)+'/'+n+' · '+pos+' '+(i+1)+'번째';
+       r.mv={plan:data.plan_id,id:f.id,note};
+       shots.push(r)
+     });
+     end=g.end_ms;
+   }
+   return {schema_version:1,project_id:uuid(),title:(typeof data.title==='string'&&data.title.trim()||'MVTool 연출').slice(0,120),
+     story:'',shots,mvPlan:data.plan_id,frameSize:[Number(data.width)||1920,Number(data.height)||1080]};
+ }
+ function linkedRequest(project,uuid,guide,rows){
+   const ids=rows.map(r=>r.shot_id);
+   const old=project.gpt_request;
+   const snapshot=old&&old.ids.length===ids.length&&ids.every((v,i)=>v===old.ids[i])?old:{key:uuid().replace(/-/g,'').slice(0,12),ids};
+   const example=JSON.stringify({request:snapshot.key,cuts:[{frame_id:rows[0].mv.id,scene:'한국어 장면 설명',characters:['English prompt for C1']}]});
+   const list=rows.map(r=>[r.mv.id,time(r.start_ms)+'–'+time(r.end_ms),r.mv.note,(r.lyric||r.section).replace(/\n/g,' / ')].join('  '));
+   return {snapshot,text:[guide.trim()||defaultGuide,storyText(project).trim(),
+     'MVTool 연출 · '+project.frameSize.join('×')+' · 총 '+rows.length+'장',
+     '그림 번호마다 독립된 그림 한 장을 작성해 줘. 같은 가사에 여러 번호가 있어도 모두 필요해. 분할선, 콜라주, 숫자, 글자는 그림에 넣지 마. 좌우·대각선 분할은 세로로 좁은 칸, 상하 분할은 가로로 긴 칸에 맞춰 피사체가 잘리지 않게 중앙에 두고, 인물의 시선과 행동이 옆 칸과 이어지게 해 줘. 순차 교체는 시간에 따른 변화로 표현해 줘.',
+     '응답은 아래 구조의 JSON 파일 하나로 줘. request와 frame_id를 그대로 쓰고, scene은 한국어, characters는 등장인물 한 명당 자연스러운 영어 문장 하나로 작성해 줘. 배경만 나오면 배경 영어 프롬프트 하나를 써 줘. 시간과 구도는 수정하지 마.\n'+example,
+     list.join('\n')].filter(Boolean).join('\n\n')}
+ }
+ function linkedImport(data,project){
+   const rows=ordered(project.shots),snapshot=project.gpt_request;
+   if(!snapshot||!data||data.request!==snapshot.key||!Array.isArray(data.cuts))fail('이 연출의 GPT 요청 코드가 아닙니다. 현재 기획에서 요청문을 복사해 주세요.');
+   const byFrame=new Map(rows.map(r=>[r.mv.id,r]));
+   const selected=data.cuts.map(c=>{
+     const row=c&&byFrame.get(c.frame_id);
+     if(!row)fail('연출에 없는 그림 번호 · '+(c&&c.frame_id||'번호 없음'));
+     const chars=c.characters===undefined?[c.prompt]:c.characters;
+     if(!Array.isArray(chars)||!chars.some(t=>typeof t==='string'&&t.trim()))fail('프롬프트 누락 · '+row.mv.id);
+     return {shot_id:row.shot_id,scene:c.scene===undefined?row.scene:c.scene,characters:chars};
+   });
+   return {rows,snapshot,changes:edits(JSON.stringify(selected),rows,snapshot)}
+ }
  function makeRequest(project,uuid,guide=defaultGuide){
    const rows=ordered(project.shots);
+   if(project.mvPlan)return linkedRequest(project,uuid,guide,rows);
    if(!rows.length)fail('먼저 SRT를 가져오거나 컷을 추가하세요.');
    const ids=rows.map(r=>r.shot_id);
    const old=project.gpt_request;
@@ -64,6 +119,7 @@ C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella,
  function planImport(text,project,uuid){
    let data;
    try{data=JSON.parse(text.trim().replace(/^\x60{3}(?:json)?\s*\n?([\s\S]*?)\s*\x60{3}$/i,'$1'))}catch(e){fail('JSON 구문 오류 · '+e.message)}
+   if(project.mvPlan)return linkedImport(data,project);
    if(Array.isArray(data)&&data.every(c=>c&&(c.cut!=null||c.shot_id==null)))data={cuts:data};
    const rows=ordered(project.shots),old=project.gpt_request;
    let snapshot=old;
@@ -151,6 +207,7 @@ C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella,
        if(clean.length>12000)fail((i+1)+'번 컷 C'+(j+1)+'가 12,000자를 초과합니다.');
        return clean
      });
+     if(r.mv)return {order:i+1,plan_id:r.mv.plan,frame_id:r.mv.id,characters:characters.filter(Boolean)};
      return {order:i+1,characters}
    })
 
@@ -166,6 +223,6 @@ C2  Yuna brushes her wet black hair behind one ear and steps under the umbrella,
      return {...r,start_ms,end_ms,lyric,temporary:false}
    })
  }
- return {defaultGuide,storyText,attachSrt,planImport,makeRequest,slots,timestamp,time,ordered,shot,srt,edits,split,output}
+ return {direction,defaultGuide,storyText,attachSrt,planImport,makeRequest,slots,timestamp,time,ordered,shot,srt,edits,split,output}
 })();
 if(typeof module!=='undefined')module.exports=Model;

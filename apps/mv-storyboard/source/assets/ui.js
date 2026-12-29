@@ -37,7 +37,12 @@ function openProject(id){
  delete next.direction;
  p=next;refreshProjects();$('story').value=p.story;show(p.shots.length?'board':'plan')
 }
-function show(t){tab=t;for(const key of ['plan','board','out'])$(key).hidden=key!==t;
+function show(t){
+ const linked=!!p.mvPlan;
+ $('linkedInfo').hidden=!linked;
+ $('linkedInfo').textContent=linked?'MVTool 연동 · '+p.shots.length+'장 · 시간과 구도는 MVTool에서 수정':'';
+ $('gaps').hidden=$('add').hidden=$('loadSrt').hidden=linked;
+ tab=t;for(const key of ['plan','board','out'])$(key).hidden=key!==t;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t!=='plan')render()
 }
 function el(tag,content,cls){const n=document.createElement(tag);n.textContent=content;if(cls)n.className=cls;return n}
@@ -50,16 +55,17 @@ function render(){
  if(!rows.length)dest.append(el('p','GPT JSON을 바로 가져오거나 컷을 추가하세요.','empty'));
  rows.forEach((r,i)=>{
    edge=edges.get(r);
-   if(!out&&showGaps&&r.start_ms>edge){
+   if(!out&&!p.mvPlan&&showGaps&&r.start_ms>edge){
      const a=edge,b=r.start_ms,g=el('button','＋ 공백  '+Model.time(a)+' – '+Model.time(b),'gap');
      g.onclick=()=>openEdit(Model.shot(uuid,a,b),true);dest.append(g)
    }
    const row=el(out?'div':'button','','row');
    const meta=el('div','','meta'), words=el('div','','words');
-   meta.append(el('span',num(i),'idx'),el('span',r.temporary?'':shortTime(r.start_ms),'stamp'));
+   meta.append(el('span',r.mv?r.mv.id:num(i),'idx'),el('span',r.temporary?'':shortTime(r.start_ms),'stamp'));
+   if(r.mv){row.classList.add('linkedRow');words.append(el('small',r.mv.note,'frameNote'))}
    words.append(el('b',out?Model.slots(r).map((t,j)=>'C'+(j+1)+' · '+(t||'미작성')).join('\n'):(r.lyric||r.section||'무가사 컷')));
    if(!out&&r.scene)words.append(el('span',r.scene,'scene'));
-   if(!out&&!r.temporary&&r.start_ms<edge)words.append(el('small','시간 중첩','warn'));
+   if(!out&&!r.mv&&!r.temporary&&r.start_ms<edge)words.append(el('small','시간 중첩','warn'));
    row.append(meta,words);
    if(!out)row.onclick=()=>openEdit(r,false);
    dest.append(row);edge=Math.max(edge,r.end_ms)
@@ -87,12 +93,14 @@ click('delChar',()=>{if(edit.characters.length===1)return;if(edit.characters[slo
  edit.characters.splice(slotIndex,1);slotIndex=Math.min(slotIndex,edit.characters.length-1);renderSlots()});
 function openEdit(r,fresh){edit={...r,characters:Model.slots(r).slice()};slotIndex=0;isNew=fresh;$('editTitle').textContent=fresh?'컷 추가':'컷 '+num(Model.ordered(p.shots).findIndex(s=>s.shot_id===r.shot_id));
  $('timing').hidden=!!r.temporary;$('timing').open=fresh;$('timeSummary').textContent=shortTime(r.start_ms)+' – '+shortTime(r.end_ms);$('start').value=Model.time(r.start_ms);$('end').value=Model.time(r.end_ms);
- for(const k of ['lyric','scene'])$(k).value=r[k];$('split').hidden=fresh||!!r.temporary;$('deleteShot').hidden=fresh;$('editor').showModal();renderSlots()
+ for(const k of ['lyric','scene'])$(k).value=r[k];$('split').hidden=fresh||!!r.temporary;$('deleteShot').hidden=fresh;$('lyric').readOnly=!!r.mv;$('lyric').parentElement.querySelector('.textTools').hidden=!!r.mv;
+ if(r.mv){$('editTitle').textContent=r.mv.id+' · '+r.mv.note.split(' · ')[0];$('split').hidden=$('deleteShot').hidden=$('timing').hidden=true}
+ $('editor').showModal();renderSlots()
 }
 function draft(){const r={...edit,start_ms:Model.timestamp($('start').value),end_ms:Model.timestamp($('end').value)};
  if(r.start_ms!==edit.start_ms||r.end_ms!==edit.end_ms)r.temporary=false;
  if(r.end_ms<=r.start_ms)throw Error('종료 시각이 시작보다 늦어야 합니다.');
- for(const k of ['lyric','scene'])r[k]=$(k).value;delete r.prompt;return r
+ for(const k of ['lyric','scene'])if(k!=='lyric'||!r.mv)r[k]=$(k).value;delete r.prompt;return r
 }
 function commit(rows,snapshot=p.gpt_request){const previous=p.gpt_request;p.gpt_request=snapshot;const before=p.shots;p.shots=Model.ordered(rows);try{save()}catch(e){p.shots=before;p.gpt_request=previous;throw e}render()}
 function closeEditor(){const changed=$('start').value!==Model.time(edit.start_ms)||$('end').value!==Model.time(edit.end_ms)||['lyric','scene'].some(k=>$(k).value!==edit[k])||JSON.stringify(edit.characters)!==JSON.stringify(Model.slots(p.shots.find(s=>s.shot_id===edit.shot_id)||{}));
@@ -110,6 +118,17 @@ click('create',()=>{$('projectMenu').close();askText('새 프로젝트 이름','
 click('removeProject',()=>{$('projectMenu').close();if(!confirm('「'+p.title+'」 프로젝트 전체를 삭제할까요?'))return;if(!Board.remove(p.project_id))throw Error('삭제 실패');openProject()});
 $('projects').onchange=()=>run(()=>{try{openProject($('projects').value)}catch(e){refreshProjects();throw e}});
 $('story').oninput=()=>run(()=>{p.story=$('story').value;save()});
+click('loadDirection',()=>Board.pick(p.project_id,4));
+function receiveDirection(value){run(()=>{
+ const next=Model.direction(JSON.parse(value.replace(/^\uFEFF/,'')),uuid);
+ for(const [id] of projects()){
+   let older;try{older=JSON.parse(Board.read(id))}catch(_){continue}
+   if(older&&older.mvPlan===next.mvPlan){openProject(id);return}
+ }
+ if(!p.shots.length)next.story=p.story;
+ if(!Board.save(next.project_id,JSON.stringify(next)))throw Error('연출 저장 실패');
+ openProject(next.project_id);show('plan')
+})}
 click('loadSrt',()=>Board.pick(p.project_id,1));
 function currentGuide(){return Board.readGuide()||Model.defaultGuide}
 let originalGuide='';
@@ -148,9 +167,11 @@ function importEdits(text){
  if(conflict&&!confirm('기존 장면 또는 프롬프트를 덮어쓸까요?'))return;
  commit(rows.map(r=>{const c=changes.get(r.shot_id);if(!c)return r;const updated={...r,scene:c.scene,characters:Model.slots(c).slice()};delete updated.prompt;return updated}),snapshot);
  if($('importBox').open){$('importBox').close();$('json').value=''}
- if(tab!=='board')show('board')
+ if(tab!=='board')show('board');
+ if(p.mvPlan&&changes.size<rows.length)alert(changes.size+'장만 반영했습니다. 나머지 그림은 기존 내용이 유지됩니다.')
 }
 function receiveFile(id,type,value){run(()=>{if(id!==p.project_id)throw Error('프로젝트가 변경됐습니다. 파일을 다시 선택하세요.');
+ if(type===4){receiveDirection(value);return}
  if(type===2){importEdits(value);return}
  const rows=Model.srt(value,uuid);
  if(p.shots.some(r=>r.temporary&&!r.instrumental)){
@@ -167,7 +188,7 @@ click('closeImport',()=>$('importBox').close());
 click('applyJson',()=>importEdits($('json').value));
 click('copy',()=>Board.copy(Model.output(p.shots).map(x=>x.characters.map((t,i)=>'C'+(i+1)+': '+t).join(' | ')).join('\n')));
 click('export',()=>Board.exportJson(p.project_id,p.title,JSON.stringify(Model.output(p.shots),null,2)));
-click('send',()=>{const rows=Model.output(p.shots);if(rows.length>200)throw Error('NAI Pocket 세트당 최대 200컷입니다.');Board.send(JSON.stringify(rows))});
+click('send',()=>{const rows=Model.output(p.shots);if(!p.mvPlan&&rows.length>200)throw Error('NAI Pocket 세트당 최대 200컷입니다.');Board.send(JSON.stringify(rows))});
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 run(()=>openProject(Board.active()));
 

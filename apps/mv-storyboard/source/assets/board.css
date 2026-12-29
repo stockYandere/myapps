@@ -36,3 +36,4 @@ dialog{color:inherit;background:var(--surface);border:1px solid #414b4d;border-r
 #guide{background:var(--page);line-height:1.55}
 #guideBox .inputGroup{min-height:90px}
 @media(max-height:450px){#guideBox[open]{height:94%;padding:9px;gap:5px}#guideBox p{display:none}}
+.linkedRow{grid-template-columns:60px minmax(0,1fr)}.frameNote,#linkedInfo{color:var(--green);font-size:12px}.linkedRow .idx{font-size:13px}#loadDirection{margin-left:auto;color:var(--green)}#plan .title button{padding:5px 8px;font-size:13px}#board .toolbar:has(#add[hidden]){display:none}
