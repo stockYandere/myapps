@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 131,
-  "versionName": "0.11.78(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.78R/NAI-Pocket-0.11.78R.apk",
-  "sha256": "7da1578197052b4d60b80bae2b586e10abd13e67ea351cc7f927a53bc133018c",
-  "size": 5542987,
+  "versionCode": 132,
+  "versionName": "0.11.79(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.79R/NAI-Pocket-0.11.79R.apk",
+  "sha256": "dc7c978193818a50a882ad752252c8d67675765623ab5c9a39639c9db77ce10b",
+  "size": 5547083,
   "minSdk": 23,
-  "publishedAt": "2026-12-28T04:41:21Z",
-  "notes": "메인 화면, 그림 확대, 세트 결과, 이전 그림에서 ‘저장됨’을 다시 눌러 같은 그림을 저장할 수 있어요. 자동저장한 그림도 다시 저장할 수 있고, 저장 중에만 같은 그림의 중복 요청을 막아요."
+  "publishedAt": "2026-12-29T07:37:21Z",
+  "notes": "MV Storyboard의 연출 세트에서 그림 번호를 유지합니다. ‘MVTool 전송’으로 번호별 최신 그림을 보내고 미생성 자리는 비워 둘 수 있습니다. 연출 세트는 1,000장까지 지원합니다."
 }
