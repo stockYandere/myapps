@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 136,
-  "versionName": "0.11.83(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.83R/NAI-Pocket-0.11.83R.apk",
-  "sha256": "93a584c4db800db385aa6eb9fd78dbfa830ac883b4c0cdbb6d408a83744b824d",
-  "size": 5563535,
+  "versionCode": 137,
+  "versionName": "0.11.84(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.84R/NAI-Pocket-0.11.84R.apk",
+  "sha256": "c035cdadab24926b4358c425542f0ca197fea2a5d7a5c8b3dcd895e7d42e85e0",
+  "size": 5584083,
   "minSdk": 23,
-  "publishedAt": "2026-12-30T06:49:38Z",
-  "notes": "하단 ⋯ → 3인에서 여성 세 명으로 ‘랜덤만’, ‘랜덤+고정’, ‘고정만’을 사용할 수 있어요. 기존처럼 메인에는 3girls를 직접 입력하세요. 랜덤은 현재 그룹·작품 필터에서 서로 다른 세 명을 뽑아요. 고정 조합은 A·B·C 역할 고정이나 무작위 배정을 선택할 수 있어요.\n\n삼각관계, NTR(배신과 목격), 우정, 재회, 아이돌, 모험, 괴도, 괴담, 여행, 카페, 밴드, 스포츠, 동거 등 13개 테마에 장소·의상 130세트와 테마별 상호작용 5가지를 조합한 650개 장면을 담았어요. 공통 배경은 메인에 한 번만 넣고 각자 의상과 행동은 C1~C3에 나눠요. 2인과 3인의 고정 조합, 비율, 장수, 장면 즐겨찾기와 수정 내용은 따로 기억해요."
+  "publishedAt": "2026-12-30T07:25:26Z",
+  "notes": "하단 ⋯ → 1인 → 테마에서 장소·의상·행동·표정이 어울리는 1,000개 상황을 뽑을 수 있어요. 일상, 데이트, 메이드 카페, 축제, 화보, 아이돌, 게임, 마법소녀, 모험, SF, 뮤비 등 20개 테마에 각 50개씩 담았어요. 장소·의상 200세트마다 5가지 순간이 있고 구도는 생성할 때 따로 추첨해요. 메인에는 1girl을 직접 입력하세요.\n\n랜덤만, 랜덤+고정, 고정만을 지원해요. ‘목록 · 편집 · ★’에서 원하는 상황을 찾고 즐겨찾기나 직접 수정도 할 수 있어요. ‘개별 랜덤’을 누르면 원래 캐릭터와 개별 랜덤 설정으로 돌아가요."
 }
