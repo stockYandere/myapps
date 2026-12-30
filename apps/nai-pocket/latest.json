@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 137,
-  "versionName": "0.11.84(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.84R/NAI-Pocket-0.11.84R.apk",
-  "sha256": "c035cdadab24926b4358c425542f0ca197fea2a5d7a5c8b3dcd895e7d42e85e0",
+  "versionCode": 138,
+  "versionName": "0.11.85(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.85R/NAI-Pocket-0.11.85R.apk",
+  "sha256": "62ea0e480d0dfaf5ce3a066ba73303f6cdf163f517eebb7cf1114d45fa4e0514",
   "size": 5584083,
   "minSdk": 23,
-  "publishedAt": "2026-12-30T07:25:26Z",
-  "notes": "하단 ⋯ → 1인 → 테마에서 장소·의상·행동·표정이 어울리는 1,000개 상황을 뽑을 수 있어요. 일상, 데이트, 메이드 카페, 축제, 화보, 아이돌, 게임, 마법소녀, 모험, SF, 뮤비 등 20개 테마에 각 50개씩 담았어요. 장소·의상 200세트마다 5가지 순간이 있고 구도는 생성할 때 따로 추첨해요. 메인에는 1girl을 직접 입력하세요.\n\n랜덤만, 랜덤+고정, 고정만을 지원해요. ‘목록 · 편집 · ★’에서 원하는 상황을 찾고 즐겨찾기나 직접 수정도 할 수 있어요. ‘개별 랜덤’을 누르면 원래 캐릭터와 개별 랜덤 설정으로 돌아가요."
+  "publishedAt": "2026-12-30T16:31:03Z",
+  "notes": "1인 테마에서 장소·분위기와 랜덤 구도를 캐릭터(C1)의 의상·행동·표정 뒤에 붙여요. 직접 입력한 메인 프롬프트는 그대로 유지해요."
 }
