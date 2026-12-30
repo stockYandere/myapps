@@ -30,6 +30,43 @@ with sync_playwright() as pw:
         assert page.locator("#removeProject").is_hidden()
         return page.evaluate("Board.active()")
 
+    # Plot previews are in-memory until applied. Swapping names must not rebuild the cuts.
+    for width,height in [(320,600),(384,790),(412,870),(360,320)]:
+        page.set_viewport_size(dict(width=width,height=height))
+        assert page.evaluate("document.querySelector('#plan .title').scrollWidth<=document.querySelector('#plan .title').clientWidth")
+        page.locator('#plots').click()
+        assert page.locator('#plotChoices button').count()==5
+        assert page.evaluate('''['plotChoices','plotBody','usePlot'].every(id=>{
+          const n=document.getElementById(id), r=n.getBoundingClientRect();
+          return n.scrollWidth<=n.clientWidth+1 && r.height>25 && r.top>=0 && r.bottom<=innerHeight
+        })''')
+        assert page.evaluate('handleBack()') and not page.locator('#plotBox').is_visible()
+    assert page.evaluate("projects().length")==0
+    page.set_viewport_size(dict(width=384,height=790))
+    page.locator('#story').fill('새벽빛')
+    page.locator('#plots').click()
+    page.locator('#actorA').fill('하늘')
+    page.locator('#actorB').fill('서윤')
+    for theme in ['이별','재회','반전','사랑','질투']:
+        page.get_by_role('button',name=theme,exact=True).click()
+        assert page.locator('#plotPreview .beat').count()==6
+        assert page.locator('#actorC').is_visible()==(theme=='질투')
+    page.locator('#actorC').fill('봄')
+    page.locator('#swapCast').click()
+    assert page.locator('#actorA').input_value()=='서윤'
+    assert '봄' in page.locator('#plotPreview').inner_text()
+    page.locator('#usePlot').click()
+    assert page.locator('#story').input_value().startswith('새벽빛\n\n〈커튼')
+    page.reload()
+    page.locator('#plots').click()
+    assert page.locator('#actorC').input_value()=='봄'
+    page.get_by_role('button',name='재회',exact=True).click()
+    page.locator('#actorA').fill('민지')
+    page.locator('#usePlot').click()
+    story=page.locator('#story').input_value()
+    assert '민지' in story and '서윤' not in story and '커튼' not in story and story.count('새벽빛')==1
+    page.evaluate("localStorage.clear()")
+    page.reload()
     initial=page.evaluate("Board.active()")
     page.locator("#story").fill("   ")
     assert cold_start()!=initial

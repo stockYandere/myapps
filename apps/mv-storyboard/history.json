@@ -2,6 +2,18 @@
   {
     "app": "mv-storyboard",
     "packageName": "com.stockyandere.mvstoryboard",
+    "versionCode": 17,
+    "versionName": "1.5.8",
+    "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.8.apk",
+    "sha256": "ce755809cacc1af75e4633e9f2a2d6bb93d34d91a81c6cabb9020a89bd26b342",
+    "size": 70835,
+    "minSdk": 26,
+    "publishedAt": "2026-12-30T00:04:55Z",
+    "notes": "기획 탭에 플롯 5편을 추가했습니다. 사랑·질투·이별·재회·반전 중 하나를 고르고 이름을 넣어 장면을 미리 보세요. 두 배역을 바꾸거나, 다른 메모와 컷을 유지한 채 플롯만 교체할 수 있습니다."
+  },
+  {
+    "app": "mv-storyboard",
+    "packageName": "com.stockyandere.mvstoryboard",
     "versionCode": 16,
     "versionName": "1.5.7",
     "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.7.apk",

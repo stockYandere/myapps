@@ -1,11 +1,28 @@
 <!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'"><title>MV Storyboard</title><link rel="stylesheet" href="board.css"></head><body>
 <header><span class="brand">MV Storyboard</span><select id="projects" aria-label="프로젝트 선택"></select><button id="manage" aria-label="프로젝트 관리">⋯</button></header>
 <main>
-<section id="plan"><div class="title"><h1>기획</h1><button id="loadDirection">MVTool 연출</button><button id="loadSrt">SRT 가져오기</button></div><small id="linkedInfo" hidden></small><label class="grow">스토리와 연출<textarea id="story" placeholder="전체 이야기와 구간별로 원하는 장면, 색감, 구도를 자유롭게 적어 주세요."></textarea></label><div class="actions requestActions"><button id="editGuide">요청문 수정</button><button class="primary" id="gpt">GPT 요청문 복사</button></div></section>
+<section id="plan"><div class="title"><h1>기획</h1><button id="plots">플롯</button><button id="loadDirection">MVTool 연출</button><button id="loadSrt">SRT 가져오기</button></div><small id="linkedInfo" hidden></small><label class="grow">스토리와 연출<textarea id="story" placeholder="전체 이야기와 구간별로 원하는 장면, 색감, 구도를 자유롭게 적어 주세요."></textarea></label><div class="actions requestActions"><button id="editGuide">요청문 수정</button><button class="primary" id="gpt">GPT 요청문 복사</button></div></section>
 <section id="board" hidden><div class="title"><h1>컷 보드 <small id="count"></small></h1><button id="import">GPT JSON 가져오기</button></div>
 <div class="toolbar"><button id="gaps" aria-pressed="false">공백 표시</button><button id="add">＋ 컷 추가</button></div><div id="rows" class="scroll"></div></section>
 <section id="out" hidden><div class="title"><h1>출력</h1><small id="ready"></small></div><div id="preview" class="scroll"></div><button id="send" class="primary">NAI Pocket으로 보내기</button><div class="actions"><button id="copy">전체 복사</button><button id="export">JSON 내보내기</button></div></section>
 </main><nav><button data-tab="plan">기획</button><button data-tab="board">보드</button><button data-tab="out">출력</button></nav>
+<dialog id="plotBox" aria-labelledby="plotTitle">
+<div class="title"><h2 id="plotTitle">플롯</h2><button id="closePlot">닫기</button></div>
+<div id="plotChoices" role="group" aria-label="플롯 고르기"></div>
+<div id="plotBody" class="scroll">
+<div class="plotCaption"><strong id="plotName"></strong><small id="plotTone"></small></div>
+<p id="plotHook"></p>
+<div class="castPair">
+<label><span id="roleA"></span><input id="actorA" placeholder="이름" maxlength="100" autocomplete="off" enterkeyhint="next"></label>
+<button id="swapCast" aria-label="두 배역 바꾸기">⇄</button>
+<label><span id="roleB"></span><input id="actorB" placeholder="이름" maxlength="100" autocomplete="off" enterkeyhint="done"></label>
+</div>
+<label id="thirdRole" hidden>춤 상대 · 선택<input id="actorC" maxlength="100" placeholder="비우면 이름 없는 춤 상대" autocomplete="off"></label>
+<div id="plotPreview"></div>
+</div>
+<small id="plotHint"></small>
+<button id="usePlot" class="primary">스토리에 적용</button>
+</dialog>
 <dialog id="guideBox" aria-labelledby="guideTitle">
 <div class="title"><h2 id="guideTitle">GPT 요청문 수정</h2><button id="closeGuide">닫기</button></div>
 <p>모든 프로젝트에 공통으로 적용돼요. 스토리와 연출, 가사, 컷 번호와 응답 형식은 복사할 때 자동으로 붙어요.</p>
@@ -17,4 +34,4 @@
 <dialog id="importBox"><div class="title"><h2>GPT JSON 붙여넣기</h2><button id="closeImport">닫기</button></div><textarea id="json" placeholder="GPT 응답을 붙여넣으세요"></textarea><div class="actions"><button id="applyJson" class="primary">가져오기</button></div></dialog>
 <dialog id="quickEntry"><div class="title"><h2 id="entryTitle"></h2><button id="cancelEntry">닫기</button></div><input id="entryText" aria-labelledby="entryTitle"><button id="acceptEntry" class="primary">확인</button></dialog>
 <dialog id="phraseBox"><div class="title"><h2>자주 쓰는 문구</h2><button id="closePhrases">닫기</button></div><div id="phraseRows" class="scroll"></div><details id="phraseNew"><summary>＋ 문구 등록</summary><textarea id="phraseText" placeholder="단어나 문단 입력" aria-label="등록할 문구"></textarea><div class="actions"><button id="pastePhraseText">붙여넣기</button><button id="savePhrase" class="primary">등록</button></div></details></dialog>
-<script src="model.js"></script><script src="ui.js"></script><script src="text-tools.js"></script></body></html>
+<script src="model.js"></script><script src="plots.js"></script><script src="ui.js"></script><script src="text-tools.js"></script></body></html>

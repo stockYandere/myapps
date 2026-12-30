@@ -37,3 +37,43 @@ dialog{color:inherit;background:var(--surface);border:1px solid #414b4d;border-r
 #guideBox .inputGroup{min-height:90px}
 @media(max-height:450px){#guideBox[open]{height:94%;padding:9px;gap:5px}#guideBox p{display:none}}
 .linkedRow{grid-template-columns:60px minmax(0,1fr)}.frameNote,#linkedInfo{color:var(--green);font-size:12px}.linkedRow .idx{font-size:13px}#loadDirection{margin-left:auto;color:var(--green)}#plan .title button{padding:5px 8px;font-size:13px}#board .toolbar:has(#add[hidden]){display:none}
+#plan .title{gap:5px;white-space:nowrap}
+#plan .title h1{font-size:22px}
+#plan .title #plots{margin-left:auto;color:var(--green);background:#25301f;border-color:#506348}
+#plan .title #loadDirection{margin-left:0}
+#plotBox[open]{height:min(94%,780px);gap:10px;padding:14px}
+#plotBox .title,#plotChoices,#plotHint,#usePlot{flex:none}
+#plotBox .title button,#swapCast{min-height:34px;padding:4px 9px}
+#plotChoices{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#plotChoices button{padding:4px 1px;background:var(--page);color:var(--secondary)}
+#plotChoices button[aria-pressed=true]{background:var(--green);color:#17220f;border-color:var(--green)}
+#plotBody{scrollbar-width:thin}
+.plotCaption{display:flex;justify-content:space-between;align-items:baseline;gap:3px 8px;flex-wrap:wrap;padding:2px 0 12px}
+.plotCaption strong{font-size:18px;letter-spacing:-.03em}
+.plotCaption small,#plotHint{color:var(--secondary);font-size:12px}
+.castPair{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:6px;align-items:end}
+#plotBox label{font-size:13px;gap:4px;color:var(--secondary);min-width:0;word-break:keep-all}
+#plotBox input{background:var(--page);padding:8px;color:var(--text)}
+#swapCast{align-self:end;height:42px;padding:0;color:var(--green);font-size:20px}
+#thirdRole{margin-top:9px}
+#plotPreview{margin-top:14px}
+.beat{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;line-height:1.56;font-size:14px;border-top:1px solid var(--line);padding:10px 0;word-break:keep-all;overflow-wrap:anywhere}
+.beat b{color:var(--green);font-size:12px;padding-top:2px}
+@media(max-width:365px){
+ #plan .title button{padding:4px 5px;font-size:12px}
+ #plan .title h1{font-size:19px}
+ #plotBox[open]{padding:10px}
+ #plotBox label{font-size:12px}
+ .beat{grid-template-columns:52px minmax(0,1fr)}
+}
+@media(max-height:450px){
+ #plotBox[open]{padding:6px 10px;gap:5px;height:96%}
+ #plotBox .title,#plotChoices button,#usePlot{min-height:32px}
+ #plotHint{display:none}
+}
+
+#plotHook{font-size:13px;color:var(--secondary);line-height:1.55;word-break:keep-all;margin:-6px 0 12px}
+#plotHint{border-top:1px solid var(--line);padding-top:6px}
+#plotBody{padding-top:3px}
+#plotBox .title h2,#plan .title h1{line-height:1.45}
+@media(max-height:450px){#plotHook{display:none}}

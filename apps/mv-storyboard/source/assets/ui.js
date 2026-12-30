@@ -125,7 +125,7 @@ function receiveDirection(value){run(()=>{
    let older;try{older=JSON.parse(Board.read(id))}catch(_){continue}
    if(older&&older.mvPlan===next.mvPlan){openProject(id);return}
  }
- if(!p.shots.length)next.story=p.story;
+ if(!p.shots.length){next.story=p.story;if(p.plot)next.plot=p.plot}
  if(!Board.save(next.project_id,JSON.stringify(next)))throw Error('연출 저장 실패');
  openProject(next.project_id);show('plan')
 })}
@@ -192,4 +192,68 @@ click('send',()=>{const rows=Model.output(p.shots);if(!p.mvPlan&&rows.length>200
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 run(()=>openProject(Board.active()));
 
-function handleBack(){if($('phraseBox').open){$('phraseBox').close();return true}if($('guideBox').open){closeGuide();return true}if($('quickEntry').open){$('quickEntry').close();return true}if($('projectMenu').open){$('projectMenu').close();return true}if($('editor').open){closeEditor();return true}if($('importBox').open){$('importBox').close();return true}return false}
+function handleBack(){if($('plotBox').open){$('plotBox').close();return true}if($('phraseBox').open){$('phraseBox').close();return true}if($('guideBox').open){closeGuide();return true}if($('quickEntry').open){$('quickEntry').close();return true}if($('projectMenu').open){$('projectMenu').close();return true}if($('editor').open){closeEditor();return true}if($('importBox').open){$('importBox').close();return true}return false}
+
+(()=>{
+ const fields=['actorA','actorB','actorC'].map($);
+ const dialog=$('plotBox');
+ const values=()=>fields.map(field=>field.value.trim());
+ let chosen;
+ function preview(){
+   const names=Plots.cast(chosen,values(),true);
+   const box=$('plotPreview');box.textContent='';
+   Plots.beats(chosen,names).forEach((line,i)=>{
+     const row=el('div','','beat');
+     row.append(el('b',Plots.phases[i]),el('span',line));box.append(row)
+   })
+ }
+ function select(plot){
+   chosen=plot;
+   for(const btn of $('plotChoices').children)btn.setAttribute('aria-pressed',String(plot.id===btn.dataset.id));
+   $('plotName').textContent=plot.title;$('plotTone').textContent=plot.tone;
+   $('plotHook').textContent=plot.hook;
+   $('roleA').textContent=plot.roles[0];$('roleB').textContent=plot.roles[1];
+   $('thirdRole').hidden=plot.roles.length<3;
+   fields[1].setAttribute('enterkeyhint',plot.roles.length===3?'next':'done');
+   $('plotBody').scrollTop=0;
+   preview()
+ }
+ for(const plot of Plots.all){
+   const btn=el('button',plot.theme);btn.dataset.id=plot.id;
+   btn.onclick=()=>select(plot);
+   $('plotChoices').append(btn)
+ }
+ fields.forEach((field,i)=>{
+   field.oninput=preview;
+   field.onkeydown=e=>{
+     if(e.key!=='Enter'||e.isComposing)return;
+     e.preventDefault();
+     if(i+1<chosen.roles.length)fields[i+1].focus();else field.blur()
+   }
+ });
+ click('plots',()=>{
+   const last=p.plot;
+   fields.forEach((field,i)=>field.value=last&&last.values&&last.values[i]||'');
+   select(Plots.all.find(row=>last&&row.id===last.id)||Plots.all[0]);
+   const intact=Plots.intact(p.story,last);
+   $('plotHint').textContent=intact?'적용한 플롯만 바꿔요. 다른 메모와 컷은 유지돼요.':
+     p.story.trim()?'기존 글 뒤에 추가해요. 컷과 프롬프트는 유지돼요.':'이름을 넣고 아래로 내려 결말까지 확인하세요.';
+   $('usePlot').textContent=intact?'플롯 교체':p.story.trim()?'기존 글 뒤에 추가':'스토리에 적용';
+   dialog.showModal()
+ });
+ click('closePlot',()=>dialog.close());
+ click('swapCast',()=>{
+   [fields[0].value,fields[1].value]=[fields[1].value,fields[0].value];
+   preview()
+ });
+ click('usePlot',()=>{
+   const next=Plots.make(chosen.id,values());
+   const before=p,story=Plots.apply(p.story,p.plot,next);
+   if(p.plot&&p.story.trim()&&!Plots.intact(p.story,p.plot)&&!confirm('이전에 적용한 플롯이 수정되었거나 삭제됐어요. 지금 글을 유지하고 새 플롯을 뒤에 추가할까요?'))return;
+   p={...p,story,plot:next};
+   try{save()}catch(error){p=before;throw error}
+   dialog.close();
+   $('story').value=p.story;
+   $('story').scrollTop=p.story.startsWith(next.block)?0:$('story').scrollHeight
+ })
+})();
