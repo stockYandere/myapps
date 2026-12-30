@@ -2,6 +2,18 @@
   {
     "app": "nai-pocket",
     "packageName": "com.example.novelaiaccount.r",
+    "versionCode": 136,
+    "versionName": "0.11.83(R)",
+    "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.83R/NAI-Pocket-0.11.83R.apk",
+    "sha256": "93a584c4db800db385aa6eb9fd78dbfa830ac883b4c0cdbb6d408a83744b824d",
+    "size": 5563535,
+    "minSdk": 23,
+    "publishedAt": "2026-12-30T06:49:38Z",
+    "notes": "하단 ⋯ → 3인에서 여성 세 명으로 ‘랜덤만’, ‘랜덤+고정’, ‘고정만’을 사용할 수 있어요. 기존처럼 메인에는 3girls를 직접 입력하세요. 랜덤은 현재 그룹·작품 필터에서 서로 다른 세 명을 뽑아요. 고정 조합은 A·B·C 역할 고정이나 무작위 배정을 선택할 수 있어요.\n\n삼각관계, NTR(배신과 목격), 우정, 재회, 아이돌, 모험, 괴도, 괴담, 여행, 카페, 밴드, 스포츠, 동거 등 13개 테마에 장소·의상 130세트와 테마별 상호작용 5가지를 조합한 650개 장면을 담았어요. 공통 배경은 메인에 한 번만 넣고 각자 의상과 행동은 C1~C3에 나눠요. 2인과 3인의 고정 조합, 비율, 장수, 장면 즐겨찾기와 수정 내용은 따로 기억해요."
+  },
+  {
+    "app": "nai-pocket",
+    "packageName": "com.example.novelaiaccount.r",
     "versionCode": 135,
     "versionName": "0.11.82(R)",
     "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.82R/NAI-Pocket-0.11.82R.apk",
@@ -346,17 +358,5 @@
     "minSdk": 23,
     "publishedAt": "2026-12-10T00:45:48Z",
     "notes": "랜덤 데이터 관리에서 기본 제공·기본 2 그룹에도 태그를 직접 추가할 수 있게 수정했습니다. 기존 저장 구조를 사용하며, 중복 등록을 방지하고 추가 후 마지막 페이지 및 그룹 개수를 갱신합니다."
-  },
-  {
-    "app": "nai-pocket",
-    "packageName": "com.example.novelaiaccount.r",
-    "versionCode": 105,
-    "versionName": "0.11.53(R)",
-    "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.53R/NAI-Pocket-0.11.53R.apk",
-    "sha256": "785ce833601ddd0d3b97b1bd4b12fdcd409e2a54d302559b2214129b7d978851",
-    "size": 5427442,
-    "minSdk": 23,
-    "publishedAt": "2026-12-08T18:11:03Z",
-    "notes": "프롬프트 세트 상단에 ‘전체 삭제’ 버튼을 추가했습니다. 세트 개수를 확인한 뒤 모든 번호의 프롬프트를 한 번에 비웁니다. 생성 결과와 갤러리 이미지는 유지하며, 연속 생성 중에는 삭제할 수 없습니다."
   }
 ]

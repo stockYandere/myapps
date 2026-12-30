@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 135,
-  "versionName": "0.11.82(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.82R/NAI-Pocket-0.11.82R.apk",
-  "sha256": "3bf7394127842b6f2c6e1a925c84fda0cecc616a92773bfe0184808b739556a4",
-  "size": 5547083,
+  "versionCode": 136,
+  "versionName": "0.11.83(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.83R/NAI-Pocket-0.11.83R.apk",
+  "sha256": "93a584c4db800db385aa6eb9fd78dbfa830ac883b4c0cdbb6d408a83744b824d",
+  "size": 5563535,
   "minSdk": 23,
-  "publishedAt": "2026-12-30T06:41:29Z",
-  "notes": "하단 ⋯에서 ‘랜덤만’, ‘랜덤+고정’, ‘고정만’을 바로 고르세요. 랜덤만은 고정·비율 적용을 한 번에 끄고 저장한 조합은 보관해요.\n\n혼합 모드에서는 매번 두 명을 뽑는 랜덤 구간과 고정 조합을 함께 등록해요. 총 100장에 비율 40·30·30이면 위에서부터 랜덤 40장, 첫 조합 30장, 다음 조합 30장 순서예요. 고정에 쓴 인물도 기존 그룹과 작품 필터에 맞으면 추첨돼요. 고정만으로 바꿔도 조합과 랜덤 비율을 기억해요."
+  "publishedAt": "2026-12-30T06:49:38Z",
+  "notes": "하단 ⋯ → 3인에서 여성 세 명으로 ‘랜덤만’, ‘랜덤+고정’, ‘고정만’을 사용할 수 있어요. 기존처럼 메인에는 3girls를 직접 입력하세요. 랜덤은 현재 그룹·작품 필터에서 서로 다른 세 명을 뽑아요. 고정 조합은 A·B·C 역할 고정이나 무작위 배정을 선택할 수 있어요.\n\n삼각관계, NTR(배신과 목격), 우정, 재회, 아이돌, 모험, 괴도, 괴담, 여행, 카페, 밴드, 스포츠, 동거 등 13개 테마에 장소·의상 130세트와 테마별 상호작용 5가지를 조합한 650개 장면을 담았어요. 공통 배경은 메인에 한 번만 넣고 각자 의상과 행동은 C1~C3에 나눠요. 2인과 3인의 고정 조합, 비율, 장수, 장면 즐겨찾기와 수정 내용은 따로 기억해요."
 }
