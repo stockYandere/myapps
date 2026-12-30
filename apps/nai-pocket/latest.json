@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 133,
-  "versionName": "0.11.80(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.80R/NAI-Pocket-0.11.80R.apk",
-  "sha256": "63933ac8b0b02ced6dff8198304e925a6c6ce2112a4dbbb3d95a464fcc8955af",
+  "versionCode": 134,
+  "versionName": "0.11.81(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.81R/NAI-Pocket-0.11.81R.apk",
+  "sha256": "6111f48f6f0cb6838f27c48d2779e2a17fbb0cf807d09758ed961103d2f6cd2b",
   "size": 5547083,
   "minSdk": 23,
-  "publishedAt": "2026-12-29T08:16:02Z",
-  "notes": "음악 연출 없이 받은 MV Storyboard 세트에도 ‘MVTool 전송’이 표시됩니다. 자막과 그림을 함께 보내며 시간이 없는 세트는 MVTool에서 SRT를 선택합니다. MVTool 0.1.30 이상이 필요합니다."
+  "publishedAt": "2026-12-30T06:36:11Z",
+  "notes": "하단 ⋯에서 ‘매번 두 명 랜덤’을 누르면 2인 고정과 조합별 비율 적용이 함께 해제돼요. 저장한 조합과 비율은 남아 있어요. 하단에 ‘2인 랜덤’이 표시되면 생성할 때마다 켜 둔 캐릭터 그룹과 작품 필터 안에서 두 명을 뽑아요.\n\n2인 자동생성 중에는 ⋯에서, 일시중지 중에는 ‘장수 변경’에서 같은 버튼을 누르면 다음 장부터 적용돼요. 후보가 두 명뿐이면 같은 조합만 나온다고 안내해요."
 }
