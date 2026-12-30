@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 134,
-  "versionName": "0.11.81(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.81R/NAI-Pocket-0.11.81R.apk",
-  "sha256": "6111f48f6f0cb6838f27c48d2779e2a17fbb0cf807d09758ed961103d2f6cd2b",
+  "versionCode": 135,
+  "versionName": "0.11.82(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.82R/NAI-Pocket-0.11.82R.apk",
+  "sha256": "3bf7394127842b6f2c6e1a925c84fda0cecc616a92773bfe0184808b739556a4",
   "size": 5547083,
   "minSdk": 23,
-  "publishedAt": "2026-12-30T06:36:11Z",
-  "notes": "하단 ⋯에서 ‘매번 두 명 랜덤’을 누르면 2인 고정과 조합별 비율 적용이 함께 해제돼요. 저장한 조합과 비율은 남아 있어요. 하단에 ‘2인 랜덤’이 표시되면 생성할 때마다 켜 둔 캐릭터 그룹과 작품 필터 안에서 두 명을 뽑아요.\n\n2인 자동생성 중에는 ⋯에서, 일시중지 중에는 ‘장수 변경’에서 같은 버튼을 누르면 다음 장부터 적용돼요. 후보가 두 명뿐이면 같은 조합만 나온다고 안내해요."
+  "publishedAt": "2026-12-30T06:41:29Z",
+  "notes": "하단 ⋯에서 ‘랜덤만’, ‘랜덤+고정’, ‘고정만’을 바로 고르세요. 랜덤만은 고정·비율 적용을 한 번에 끄고 저장한 조합은 보관해요.\n\n혼합 모드에서는 매번 두 명을 뽑는 랜덤 구간과 고정 조합을 함께 등록해요. 총 100장에 비율 40·30·30이면 위에서부터 랜덤 40장, 첫 조합 30장, 다음 조합 30장 순서예요. 고정에 쓴 인물도 기존 그룹과 작품 필터에 맞으면 추첨돼요. 고정만으로 바꿔도 조합과 랜덤 비율을 기억해요."
 }
