@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 138,
-  "versionName": "0.11.85(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.85R/NAI-Pocket-0.11.85R.apk",
-  "sha256": "62ea0e480d0dfaf5ce3a066ba73303f6cdf163f517eebb7cf1114d45fa4e0514",
-  "size": 5584083,
+  "versionCode": 139,
+  "versionName": "0.11.86(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.86R/NAI-Pocket-0.11.86R.apk",
+  "sha256": "200bd2cdc938a136f9ffca6ead529475aacfc6627eeb958bd96f8ffd89964a73",
+  "size": 5592343,
   "minSdk": 23,
-  "publishedAt": "2026-12-30T16:31:03Z",
-  "notes": "1인 테마에서 장소·분위기와 랜덤 구도를 캐릭터(C1)의 의상·행동·표정 뒤에 붙여요. 직접 입력한 메인 프롬프트는 그대로 유지해요."
+  "publishedAt": "2026-12-31T01:12:19Z",
+  "notes": "하단 ⋯에서 ‘색감 테마’를 체크하면 1·2·3인 테마에 매 장 한 가지 색감과 조명을 더해요. 1인은 C1 끝에, 2·3인은 메인 끝에 한 번만 붙어요. 기본은 꺼짐이며 체크 상태는 인원수에 관계없이 함께 저장해요.\n\n‘56종 보기’에서 포인트 컬러, 선명한 원색, 파스텔, 단색과 명암, 네온, 영화 조명, 몽환적인 빛의 색상표와 프롬프트를 확인하세요. 같은 계열이 연달아 나오지 않으며 한 바퀴 동안 같은 조합을 반복하지 않아요. 실패한 장을 자동으로 재시도할 때는 같은 색감을 써요."
 }
