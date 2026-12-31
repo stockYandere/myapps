@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 140,
-  "versionName": "0.11.87(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.87R/NAI-Pocket-0.11.87R.apk",
-  "sha256": "5022767195b5e994f046c25bf09d1e1173050bacf5195d46cfffb3b9c44c9471",
+  "versionCode": 141,
+  "versionName": "0.11.88(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.88R/NAI-Pocket-0.11.88R.apk",
+  "sha256": "57c0e72e5651642989d541d9f91af79a19ffa2777f9efff4649dd2a2cf601867",
   "size": 5592343,
   "minSdk": 23,
-  "publishedAt": "2026-12-31T08:47:38Z",
-  "notes": "MVTool 0.1.36 이상에서 음악 연출의 캐릭터 위치를 정한 뒤, 같은 기기에서 MV Storyboard로 만든 세트를 보내면 그림 번호에 맞춰 각 캐릭터 위치가 적용돼요. 위치만 고쳤다면 기존 보드를 다시 보내세요. 바뀐 위치로 다시 생성할 컷은 대기 상태가 되며, 지정하지 않은 컷은 기존 Pocket 설정을 따릅니다."
+  "publishedAt": "2026-12-31T08:53:37Z",
+  "notes": "MVTool 연출은 Pocket에 남아 있는 직접 지정 설정과 관계없이 컷마다 자동 위치로 시작합니다. 위치를 지정한 인물이 해당 컷에 있을 때만 직접 지정을 적용합니다."
 }
