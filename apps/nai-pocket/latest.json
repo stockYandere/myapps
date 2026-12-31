@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 139,
-  "versionName": "0.11.86(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.86R/NAI-Pocket-0.11.86R.apk",
-  "sha256": "200bd2cdc938a136f9ffca6ead529475aacfc6627eeb958bd96f8ffd89964a73",
+  "versionCode": 140,
+  "versionName": "0.11.87(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.87R/NAI-Pocket-0.11.87R.apk",
+  "sha256": "5022767195b5e994f046c25bf09d1e1173050bacf5195d46cfffb3b9c44c9471",
   "size": 5592343,
   "minSdk": 23,
-  "publishedAt": "2026-12-31T01:12:19Z",
-  "notes": "하단 ⋯에서 ‘색감 테마’를 체크하면 1·2·3인 테마에 매 장 한 가지 색감과 조명을 더해요. 1인은 C1 끝에, 2·3인은 메인 끝에 한 번만 붙어요. 기본은 꺼짐이며 체크 상태는 인원수에 관계없이 함께 저장해요.\n\n‘56종 보기’에서 포인트 컬러, 선명한 원색, 파스텔, 단색과 명암, 네온, 영화 조명, 몽환적인 빛의 색상표와 프롬프트를 확인하세요. 같은 계열이 연달아 나오지 않으며 한 바퀴 동안 같은 조합을 반복하지 않아요. 실패한 장을 자동으로 재시도할 때는 같은 색감을 써요."
+  "publishedAt": "2026-12-31T08:47:38Z",
+  "notes": "MVTool 0.1.36 이상에서 음악 연출의 캐릭터 위치를 정한 뒤, 같은 기기에서 MV Storyboard로 만든 세트를 보내면 그림 번호에 맞춰 각 캐릭터 위치가 적용돼요. 위치만 고쳤다면 기존 보드를 다시 보내세요. 바뀐 위치로 다시 생성할 컷은 대기 상태가 되며, 지정하지 않은 컷은 기존 Pocket 설정을 따릅니다."
 }
