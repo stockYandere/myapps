@@ -1,12 +1,12 @@
 {
   "app": "nai-pocket",
   "packageName": "com.example.novelaiaccount.r",
-  "versionCode": 141,
-  "versionName": "0.11.88(R)",
-  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.88R/NAI-Pocket-0.11.88R.apk",
-  "sha256": "57c0e72e5651642989d541d9f91af79a19ffa2777f9efff4649dd2a2cf601867",
-  "size": 5592343,
+  "versionCode": 142,
+  "versionName": "0.11.89(R)",
+  "apkUrl": "https://github.com/stockYandere/myapps/releases/download/nai-pocket-v0.11.89R/NAI-Pocket-0.11.89R.apk",
+  "sha256": "dd37e9c1a8e30c41f947375009772dbd762d226c405be93ce57d3cbbca07208b",
+  "size": 5592413,
   "minSdk": 23,
-  "publishedAt": "2026-12-31T08:53:37Z",
-  "notes": "MVTool 연출은 Pocket에 남아 있는 직접 지정 설정과 관계없이 컷마다 자동 위치로 시작합니다. 위치를 지정한 인물이 해당 컷에 있을 때만 직접 지정을 적용합니다."
+  "publishedAt": "2026-12-31T13:54:01Z",
+  "notes": "1·2·3인 테마의 기본 장면 1,377개에 장소와 활동에 맞는 의상을 적용했어요. 바다와 수영장에는 비키니와 원피스 수영복, 집에는 캐미솔 파자마와 돌핀 팬츠, 데이트와 파티에는 동탄 원피스와 등이 트인 드레스가 나와요.\n\n‘랜덤 구도’와 ‘색감 테마’를 따로 켜고 끌 수 있어요. 인원별로 랜덤 구도 20장마다 상반신 6장, 카우보이숏 4장, 전신 1장, 시점 조합 9장을 섞어요. 위·아래·옆에서 상반신, 허벅지까지, 얼굴과 어깨 중심으로 각각 한 번씩 잡아요. 직접 지정한 구도와 편집한 의상은 유지해요. 1인 개별 랜덤은 그대로예요."
 }
