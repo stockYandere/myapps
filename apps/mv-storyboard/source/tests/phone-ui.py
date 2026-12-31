@@ -231,6 +231,55 @@ with sync_playwright() as pw:
     page.locator('[data-tab=out]').click()
     page.locator('#send').click()
     assert page.evaluate('JSON.parse(sent)')==[{"order":i+1,"characters":[f"A{i+40}","B"]} for i in range(12)]
+    # Cold launch after an external reply. Also exercise the six-field Android index.
+    cold_start()
+    page.evaluate("""() => {
+      const legacyList=Board.list;
+      Board.list=()=>JSON.stringify(JSON.parse(legacyList()).map(([id,title])=>{
+        const x=JSON.parse(Board.read(id));
+        return [id,title,Model.progress(x).summary,x.mvPlan||'',x.family||'',x.gpt_request?.key||'']
+      }))
+    }""")
+    plan={'format':'mvtool.direction.v1','title':'봄','plan_id':'1700000000000-'+'1'*24,'groups':[]}
+    for i in range(47):
+        code='I1' if i==0 else 'I2' if i==46 else str(i).zfill(3)
+        plan['groups'].append(dict(lyric='' if i in (0,46) else '가사',label=code,start_ms=i*4000,end_ms=i*4000+4000,layout='cut',frames=[dict(id=code+'-A',at_ms=i*4000)]))
+    page.evaluate('(v)=>receiveDirection(v)',json.dumps(plan))
+    page.locator('#story').fill('우리의 봄')
+    page.locator('#gpt').click()
+    key=page.evaluate('p.gpt_request.key')
+    original=page.evaluate('p.project_id')
+    assert 'GPT 응답 대기' in page.locator('#projects option:checked').inner_text()
+    page.evaluate('openProject()')
+    response=dict(request=key,cuts=[dict(frame_id=g['frames'][0]['id'],scene='봄',characters=['Look up.']) for g in reversed(plan['groups'])])
+    page.evaluate('v=>receiveShared(v)',json.dumps(response))
+    assert page.evaluate('p.project_id')==original
+    page.locator('#direct').click()
+    assert page.evaluate('JSON.parse(sent).every(s=>s.plan_id===p.mvPlan&&s.frame_id) && JSON.parse(sent).length===47')
+    plan['previous_plan']=plan['plan_id']
+    plan['plan_id']='1700000001000-'+'2'*24
+    plan['groups'][0]['frames'] += [dict(id='I1-'+k,at_ms=n*1000) for n,k in enumerate('BCD',1)]
+    page.evaluate('v=>receiveDirection(v)',json.dumps(plan))
+    assert page.evaluate('p.shots.length===50 && Model.progress(p).done===47 && p.story==="우리의 봄"')
+    assert page.evaluate('id=>JSON.parse(Board.read(id)).shots.length',original)==47
+    page.locator('#missing').click()
+    assert page.evaluate('p.gpt_request.ids.length===3 && !copied.includes("001-A")')
+    partial=dict(request=page.evaluate('p.gpt_request.key'),cuts=[dict(frame_id='I1-'+k,scene='꽃',characters=['A petal.']) for k in 'BCD'])
+    page.evaluate('v=>receiveFile(p.project_id,2,v)',json.dumps(partial))
+    assert page.evaluate('Model.progress(p).done===50')
+    page.locator('#direct').click()
+    assert page.evaluate('JSON.parse(sent)[4].frame_id==="001-A" && JSON.parse(sent).length===50')
+    for w,h in [(320,580),(384,790),(412,870)]:
+        page.set_viewport_size(dict(width=w,height=h))
+        assert page.evaluate("['board','nextActions','direct'].every(id=>{const e=document.getElementById(id);return e.scrollWidth<=e.clientWidth+1 && e.getBoundingClientRect().bottom<=innerHeight})")
+    plan['previous_plan']=plan['plan_id']
+    plan['plan_id']='1700000002000-'+'3'*24
+    plan['groups'][0]['frames'][-1]['at_ms']+=100
+    page.evaluate('v=>receiveDirection(v)',json.dumps(plan))
+    assert page.locator('#matchBox').is_visible()
+    page.locator('#matches select').select_option('0')
+    page.locator('#acceptMatch').click()
+    assert page.evaluate('Model.progress(p).done===50 && p.shots[3].start_ms===3100')
     assert not errors, errors
     browser.close()
 print("Phone UI: import, edit, split, remove, gap/end, output equivalence and restart passed.")

@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const uuid=()=>Board.uuid();
 let p,tab='plan',edit=null,isNew=false,showGaps=false,slotIndex=0;
 function autoTitle(){
- const used=new Set(Array.from($('projects').options,option=>option.text));
+ const used=new Set(projects().map(row=>row[1]));
  const now=new Date(),pad=v=>String(v).padStart(2,'0');
  const base=(now.getMonth()+1)+'월 '+now.getDate()+'일 '+pad(now.getHours())+'시 '+pad(now.getMinutes())+'분';
  let title=base;
@@ -16,18 +16,36 @@ function save(){
  if(first&&!p.story.trim()&&!p.shots.length)return;
  const data=first?{...p,title:autoTitle()}:p;
  if(!Board.save(p.project_id,JSON.stringify(data)))throw Error('저장 실패 · 기기 저장 공간을 확인하세요.');
- if(first){p.title=data.title;refreshProjects()}
+ if(first){p.title=data.title;refreshProjects()}else updateStatus()
 }
 function run(fn){try{fn()}catch(e){alert(e.message)}}
 function click(id,fn){$(id).onclick=()=>run(fn)}
 function empty(title,id=uuid()){return {schema_version:1,project_id:id,title,story:'',shots:[]}}
 function projects(){return JSON.parse(Board.list())}
+function statusTitle(project){return Model.progress(project).summary+' · '+project.title}
+function updateStatus(){
+ const option=$('projects').selectedOptions[0];
+ if(p.title&&option&&option.value===p.project_id)option.text=statusTitle(p)
+}
+function allBoards(filter){
+ const found=[];
+ for(const row of projects()){
+   if(row.length>=6&&!filter(row))continue;
+   const id=row[0];
+   try{const item=id===p.project_id?p:JSON.parse(Board.read(id));if(item&&Array.isArray(item.shots))found.push(item)}catch(_){}
+ }
+ return found
+}
 function refreshProjects(){
  $('projects').options.length=0;
  if(!p.title)$('projects').add(new Option('새 프로젝트',p.project_id));
- for(const [id,title] of projects())$('projects').add(new Option(title,id));
+ for(const [id,title,state] of projects()){
+   let name=state?state+' · '+title:title;
+   if(!state)try{name=statusTitle(JSON.parse(Board.read(id)))}catch(_){}
+   $('projects').add(new Option(name,id))
+ }
  $('removeProject').hidden=!p.title;
- $('projects').value=p.project_id;Board.select(p.project_id);
+ $('projects').value=p.project_id;Board.select(p.project_id);updateStatus();
 }
 function openProject(id){
  // A restored blank project needs the original ID for pending file-picker results.
@@ -51,7 +69,15 @@ function render(){
  const rows=Model.ordered(p.shots),out=tab==='out',dest=$(out?'preview':'rows');const offset=dest.scrollTop;dest.textContent='';let edge=0;
  const edges=new Map();
  for(const r of rows.slice().sort((a,b)=>a.start_ms-b.start_ms)){edges.set(r,edge);edge=Math.max(edge,r.end_ms)}
- $('count').textContent=rows.length+'컷';$('ready').textContent=rows.filter(r=>Model.slots(r).some(t=>t.trim())).length+' / '+rows.length+'컷 작성';
+ const {n,done,summary}=Model.progress(p);
+ const partial=done>0&&done<n,complete=done>0&&done===n;
+ $('count').textContent=n?summary:'';
+ $('direct').hidden=!complete;
+ $('missing').hidden=!partial||!p.mvPlan;
+ $('jump').hidden=!partial;
+ $('nextActions').hidden=!complete&&!partial;
+ $('import').textContent='GPT JSON 가져오기';
+ $('ready').textContent=rows.filter(r=>Model.slots(r).some(t=>t.trim())).length+' / '+rows.length+'컷 작성';
  if(!rows.length)dest.append(el('p','GPT JSON을 바로 가져오거나 컷을 추가하세요.','empty'));
  rows.forEach((r,i)=>{
    edge=edges.get(r);
@@ -62,6 +88,7 @@ function render(){
    const row=el(out?'div':'button','','row');
    const meta=el('div','','meta'), words=el('div','','words');
    meta.append(el('span',r.mv?r.mv.id:num(i),'idx'),el('span',r.temporary?'':shortTime(r.start_ms),'stamp'));
+   if(!Model.filled(r))row.classList.add('missing');
    if(r.mv){row.classList.add('linkedRow');words.append(el('small',r.mv.note,'frameNote'))}
    words.append(el('b',out?Model.slots(r).map((t,j)=>'C'+(j+1)+' · '+(t||'미작성')).join('\n'):(r.lyric||r.section||'무가사 컷')));
    if(!out&&r.scene)words.append(el('span',r.scene,'scene'));
@@ -119,15 +146,51 @@ click('removeProject',()=>{$('projectMenu').close();if(!confirm('「'+p.title+'�
 $('projects').onchange=()=>run(()=>{try{openProject($('projects').value)}catch(e){refreshProjects();throw e}});
 $('story').oninput=()=>run(()=>{p.story=$('story').value;save()});
 click('loadDirection',()=>Board.pick(p.project_id,4));
+function installBoard(next){
+ if(!Board.save(next.project_id,JSON.stringify(next)))throw Error('연출 저장 실패');
+ openProject(next.project_id);
+ if(!next.previous&&!next.shots.some(Model.filled))show('plan')
+}
+function reviewCarry(next,{unmatched,candidates,copy}){
+ if(!unmatched.length||!candidates.length){installBoard(next);return}
+ const box=$('matches');box.textContent='';
+ const choices=unmatched.map(r=>{
+   const label=el('label',r.mv.id+' · '+Model.time(r.start_ms)+' · '+(r.lyric||r.section));
+   const pick=el('select','');
+   pick.add(new Option('새 그림으로 두기',''));
+   // Add the potentially long list only when a row is first used.
+   const fill=()=>{
+     if(pick.options.length>1)return;
+     candidates.forEach((c,i)=>pick.add(new Option(c.mv.id+' '+shortTime(c.start_ms)+' · '+(c.scene||c.lyric||c.section||Model.slots(c)[0]).slice(0,65),String(i))))
+   };
+   if(candidates.length*unmatched.length<2000)fill();
+   else {pick.onfocus=fill;pick.onpointerdown=fill}
+   label.append(pick);box.append(label);return {r,pick}
+ });
+ $('acceptMatch').onclick=()=>run(()=>{
+   const chosen=choices.filter(x=>x.pick.value!=='');
+   if(new Set(chosen.map(x=>x.pick.value)).size!==chosen.length)throw Error('이전 그림을 중복 선택했어요.');
+   for(const x of chosen)copy(candidates[Number(x.pick.value)],x.r);
+   $('matchBox').close();installBoard(next)
+ });
+ $('matchBox').showModal()
+}
+click('cancelMatch',()=>$('matchBox').close());
 function receiveDirection(value){run(()=>{
  const next=Model.direction(JSON.parse(value.replace(/^\uFEFF/,'')),uuid);
- for(const [id] of projects()){
-   let older;try{older=JSON.parse(Board.read(id))}catch(_){continue}
-   if(older&&older.mvPlan===next.mvPlan){openProject(id);return}
+ const boards=allBoards(row=>row[3]===next.mvPlan||row[3]===next.previous||row[4]===next.family||row[3].split('-')[0]===next.family),same=boards.find(b=>b.mvPlan===next.mvPlan);
+ if(same){openProject(same.project_id);return}
+ const older=boards.find(b=>b.mvPlan&&b.mvPlan===next.previous);
+ const relatives=boards.filter(b=>b.mvPlan&&(b.family||b.mvPlan.split('-')[0])===next.family);
+ const parent=older||relatives[0];
+ if(parent){
+   next.previous=parent.mvPlan;
+   next.revision=(parent.revision||1)+1;
+   next.title='v'+next.revision+' · '+next.title;
+   reviewCarry(next,Model.carry(parent,next));return
  }
  if(!p.shots.length){next.story=p.story;if(p.plot)next.plot=p.plot}
- if(!Board.save(next.project_id,JSON.stringify(next)))throw Error('연출 저장 실패');
- openProject(next.project_id);show('plan')
+ installBoard(next)
 })}
 click('loadSrt',()=>Board.pick(p.project_id,1));
 function currentGuide(){return Board.readGuide()||Model.defaultGuide}
@@ -155,20 +218,41 @@ click('saveGuide',()=>{
  $('guideBox').close()
 });
 click('checkUpdate',()=>{$('projectMenu').close();Board.checkUpdate()});
-click('gpt',()=>{
- const request=Model.makeRequest(p,uuid,currentGuide()),previous=p.gpt_request;
+function requestText(missing){
+ const request=Model.makeRequest(p,uuid,currentGuide(),missing),previous=p.gpt_request;
  p.gpt_request=request.snapshot;
  try{save()}catch(e){p.gpt_request=previous;throw e}
- Board.copy(request.text)
-});
-function importEdits(text){
- const {changes,rows,snapshot}=Model.planImport(text,p,uuid);
- const conflict=p.shots.some(r=>{const c=changes.get(r.shot_id);return c&&((r.scene&&r.scene!==c.scene)||(Model.slots(r).some(Boolean)&&JSON.stringify(Model.slots(r))!==JSON.stringify(Model.slots(c))))});
- if(conflict&&!confirm('기존 장면 또는 프롬프트를 덮어쓸까요?'))return;
+ Board.copy(request.text);
+ if(p.mvPlan)show('board')
+}
+click('gpt',()=>requestText(false));
+click('missing',()=>requestText(true));
+click('jump',()=>$('rows').querySelector('.missing')?.scrollIntoView({block:'center'}));
+function receiveShared(value){run(()=>{
+ if(document.querySelector('dialog[open]'))throw Error('열린 편집창을 닫고 JSON을 다시 열어 주세요.');
+ const data=JSON.parse(value.trim());
+ if(data&&data.format==='mvtool.direction.v1'){receiveDirection(value);return}
+ if(!data||!Array.isArray(data.cuts)||typeof data.request!=='string'||!data.request)
+   throw Error('요청 코드가 있는 GPT 응답 파일을 선택하세요. 일반 JSON은 보드에서 가져올 수 있어요.');
+ importEdits(value,true)
+})}
+function importEdits(text,shared=false){
+ const data=JSON.parse(text.trim().replace(/^\x60{3}(?:json)?\s*\n?([\s\S]*?)\s*\x60{3}$/i,'$1'));
+ const framed=Array.isArray(data?.cuts)&&data.cuts.some(c=>c?.frame_id!=null);
+ let target=p;
+ if(data?.request){
+   const hits=allBoards(row=>row[5]===data.request).filter(b=>b.gpt_request?.key===data.request&&!!b.mvPlan===framed);
+   if(hits.length>1)throw Error('같은 요청 코드가 여러 프로젝트에 있어요. 원래 기획에서 새 요청을 만들어 주세요.');
+   if(hits.length===1)target=hits[0];
+   else if(shared||framed||p.mvPlan)throw Error('일치하는 GPT 요청이 없어요. 원래 연출을 열고 요청문을 확인하세요.');
+ }
+ const {changes,rows,snapshot}=Model.planImport(text,target,uuid);
+ const conflict=target.shots.some(r=>{const c=changes.get(r.shot_id);return c&&((r.scene&&r.scene!==c.scene)||(Model.slots(r).some(Boolean)&&JSON.stringify(Model.slots(r))!==JSON.stringify(Model.slots(c))))});
+ if(conflict&&!confirm('「'+target.title+'」의 기존 장면 또는 프롬프트를 덮어쓸까요?'))return;
+ if(p.project_id!==target.project_id)openProject(target.project_id);
  commit(rows.map(r=>{const c=changes.get(r.shot_id);if(!c)return r;const updated={...r,scene:c.scene,characters:Model.slots(c).slice()};delete updated.prompt;return updated}),snapshot);
  if($('importBox').open){$('importBox').close();$('json').value=''}
- if(tab!=='board')show('board');
- if(p.mvPlan&&changes.size<rows.length)alert(changes.size+'장만 반영했습니다. 나머지 그림은 기존 내용이 유지됩니다.')
+ show('board')
 }
 function receiveFile(id,type,value){run(()=>{if(id!==p.project_id)throw Error('프로젝트가 변경됐습니다. 파일을 다시 선택하세요.');
  if(type===4){receiveDirection(value);return}
@@ -188,11 +272,13 @@ click('closeImport',()=>$('importBox').close());
 click('applyJson',()=>importEdits($('json').value));
 click('copy',()=>Board.copy(Model.output(p.shots).map(x=>x.characters.map((t,i)=>'C'+(i+1)+': '+t).join(' | ')).join('\n')));
 click('export',()=>Board.exportJson(p.project_id,p.title,JSON.stringify(Model.output(p.shots),null,2)));
-click('send',()=>{const rows=Model.output(p.shots);if(!p.mvPlan&&rows.length>200)throw Error('NAI Pocket 세트당 최대 200컷입니다.');Board.send(JSON.stringify(rows))});
+function sendPocket(){const rows=Model.output(p.shots);if(!p.mvPlan&&rows.length>200)throw Error('NAI Pocket 세트당 최대 200컷입니다.');Board.send(JSON.stringify(rows))}
+click('send',sendPocket);
+click('direct',sendPocket);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 run(()=>openProject(Board.active()));
 
-function handleBack(){if($('plotBox').open){$('plotBox').close();return true}if($('phraseBox').open){$('phraseBox').close();return true}if($('guideBox').open){closeGuide();return true}if($('quickEntry').open){$('quickEntry').close();return true}if($('projectMenu').open){$('projectMenu').close();return true}if($('editor').open){closeEditor();return true}if($('importBox').open){$('importBox').close();return true}return false}
+function handleBack(){if($('matchBox').open){$('matchBox').close();return true}if($('plotBox').open){$('plotBox').close();return true}if($('phraseBox').open){$('phraseBox').close();return true}if($('guideBox').open){closeGuide();return true}if($('quickEntry').open){$('quickEntry').close();return true}if($('projectMenu').open){$('projectMenu').close();return true}if($('editor').open){closeEditor();return true}if($('importBox').open){$('importBox').close();return true}return false}
 
 (()=>{
  const fields=['actorA','actorB','actorC'].map($);

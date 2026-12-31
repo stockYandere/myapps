@@ -77,3 +77,14 @@ dialog{color:inherit;background:var(--surface);border:1px solid #414b4d;border-r
 #plotBody{padding-top:3px}
 #plotBox .title h2,#plan .title h1{line-height:1.45}
 @media(max-height:450px){#plotHook{display:none}}
+#matchBox{max-height:85%;width:min(94%,460px)}
+#matches label{display:block;margin:10px 0}
+#matches select{display:block;width:100%;margin:6px 0}
+#board .title h1{font-size:19px}
+#board .title button,#nextActions button{font-size:13px;padding:5px 8px}
+#board .toolbar:not(:has(button:not([hidden]))){display:none}
+#nextActions{flex-shrink:0}
+#board .row.missing .idx{color:#f2b66f}
+#count{display:block;font-size:12px}
+#projects{max-width:65%;flex:1}
+@media(max-width:400px){.brand{display:none}#projects{max-width:100%}}

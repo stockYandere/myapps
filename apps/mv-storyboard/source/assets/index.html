@@ -3,9 +3,16 @@
 <main>
 <section id="plan"><div class="title"><h1>기획</h1><button id="plots">플롯</button><button id="loadDirection">MVTool 연출</button><button id="loadSrt">SRT 가져오기</button></div><small id="linkedInfo" hidden></small><label class="grow">스토리와 연출<textarea id="story" placeholder="전체 이야기와 구간별로 원하는 장면, 색감, 구도를 자유롭게 적어 주세요."></textarea></label><div class="actions requestActions"><button id="editGuide">요청문 수정</button><button class="primary" id="gpt">GPT 요청문 복사</button></div></section>
 <section id="board" hidden><div class="title"><h1>컷 보드 <small id="count"></small></h1><button id="import">GPT JSON 가져오기</button></div>
-<div class="toolbar"><button id="gaps" aria-pressed="false">공백 표시</button><button id="add">＋ 컷 추가</button></div><div id="rows" class="scroll"></div></section>
+<div class="toolbar"><button id="gaps" aria-pressed="false">공백 표시</button><button id="add">＋ 컷 추가</button></div><div id="rows" class="scroll"></div>
+<div class="actions" id="nextActions" hidden><button id="missing" hidden>누락만 요청</button><button id="jump" hidden>빈칸 보기</button><button class="primary" id="direct" hidden>NAI Pocket으로 보내기</button></div></section>
 <section id="out" hidden><div class="title"><h1>출력</h1><small id="ready"></small></div><div id="preview" class="scroll"></div><button id="send" class="primary">NAI Pocket으로 보내기</button><div class="actions"><button id="copy">전체 복사</button><button id="export">JSON 내보내기</button></div></section>
 </main><nav><button data-tab="plan">기획</button><button data-tab="board">보드</button><button data-tab="out">출력</button></nav>
+<dialog id="matchBox">
+<div class="title"><h2>바뀐 그림 확인</h2></div>
+<small>시간과 가사가 같은 그림은 자동 연결했어요. 나머지는 이전 그림을 고르거나 빈칸으로 두세요. 이전 버전도 남아요.</small>
+<div id="matches" class="scroll"></div>
+<div class="actions"><button id="cancelMatch">취소</button><button id="acceptMatch" class="primary">연출 적용</button></div>
+</dialog>
 <dialog id="plotBox" aria-labelledby="plotTitle">
 <div class="title"><h2 id="plotTitle">플롯</h2><button id="closePlot">닫기</button></div>
 <div id="plotChoices" role="group" aria-label="플롯 고르기"></div>

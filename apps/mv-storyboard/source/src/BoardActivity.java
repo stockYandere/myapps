@@ -50,13 +50,40 @@ public class BoardActivity extends Activity {
         web.addJavascriptInterface(new Bridge(),"Board");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
-        if(state==null)readDirection(getIntent());
+        if(state==null || state.getBoolean("reading"))readIncoming(getIntent());
     }
-    private void readDirection(Intent input){
-        if(input==null||!"com.stockyandere.mvstoryboard.IMPORT_DIRECTION".equals(input.getAction()))return;
-        Uri uri=input.getData();
-        if(uri==null||!"content".equals(uri.getScheme())||!"io.github.stockyandere.mvtool.updates".equals(uri.getAuthority())
-            ||uri.getPathSegments().size()!=2||!"direction".equals(uri.getPathSegments().get(0)))return;
+    private boolean reading;
+    private int ticket;
+    @Override protected void onNewIntent(Intent input){
+        super.onNewIntent(input);
+        if(Intent.ACTION_MAIN.equals(input.getAction()))return;
+        setIntent(input);
+        readIncoming(input);
+    }
+    private void readIncoming(Intent input){
+        if(input==null || (input.getFlags()&Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY)!=0)return;
+        String action=input.getAction();
+        boolean direction="com.stockyandere.mvstoryboard.IMPORT_DIRECTION".equals(action);
+        boolean share=Intent.ACTION_SEND.equals(action);
+        if(!direction&&!share&&!Intent.ACTION_VIEW.equals(action))return;
+        Uri stream=null;
+        try {
+            if(share){
+                Object item=input.getParcelableExtra(Intent.EXTRA_STREAM);
+                if(item instanceof Uri)stream=(Uri)item;
+                if(stream==null&&input.getClipData()!=null&&input.getClipData().getItemCount()>0)
+                    stream=input.getClipData().getItemAt(0).getUri();
+            } else stream=input.getData();
+        }catch(RuntimeException e){note("공유한 파일을 읽을 수 없어요.");return;}
+        final Uri uri=stream;
+        if(uri==null||!"content".equals(uri.getScheme())||uri.getAuthority()==null||
+            uri.getAuthority().endsWith("com.stockyandere.mvstoryboard.transfer")){
+            note("JSON 파일을 열거나 보드에서 가져오세요.");return;
+        }
+        if(direction&&(!"io.github.stockyandere.mvtool.updates".equals(uri.getAuthority())
+            ||uri.getPathSegments().size()!=2||!"direction".equals(uri.getPathSegments().get(0))))return;
+        final int serial=++ticket;
+        reading=true;
         new Thread(()->{
             try(InputStream in=getContentResolver().openInputStream(uri);ByteArrayOutputStream out=new ByteArrayOutputStream()){
                 if(in==null)throw new IOException();
@@ -65,13 +92,15 @@ public class BoardActivity extends Activity {
                     if(out.size()+count>12*1024*1024)throw new IOException();
                     out.write(bytes,0,count);
                 }
-                String raw=out.toString("UTF-8");
+                String raw=StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(out.toByteArray())).toString();
                 runOnUiThread(()->{
-                    if(isDestroyed()||isFinishing())return;
-                    callback="receiveDirection("+JSONObject.quote(raw)+")";
+                    if(serial!=ticket||isDestroyed()||isFinishing())return;
+                    callback=(direction?"receiveDirection(":"receiveShared(")+JSONObject.quote(raw)+")";
                     deliverResult();
                 });
-            }catch(Exception e){runOnUiThread(()->note("연출 파일을 열지 못했어요. MVTool에서 JSON을 저장한 뒤 기획 탭에서 열어 주세요."));}
+            }catch(Exception e){runOnUiThread(()->{
+                if(serial==ticket){reading=false;note("JSON 열기 실패 · UTF-8, 12MB 이하 파일을 앱에서 직접 선택해 주세요.");}
+            });}
         },"MVToolDirection").start();
     }
     @Override protected void onResume(){super.onResume();updates.resume();}
@@ -103,6 +132,7 @@ public class BoardActivity extends Activity {
         b.putString("id",pendingId);
         b.putInt("request",request);
         b.putString("currentId",currentId);
+        b.putBoolean("reading",reading);
     }
     AtomicFile project(String id) {
         if(!id.matches("[a-f0-9-]{36}"))throw new IllegalArgumentException();
@@ -116,7 +146,7 @@ public class BoardActivity extends Activity {
     String callback;
     void deliverResult(){
         if(callback!=null){String code=callback; web.evaluateJavascript("typeof receiveFile==='function'",ready->{
-            if("true".equals(ready)&&code.equals(callback)){callback=null;web.evaluateJavascript(code,null);}
+            if("true".equals(ready)&&code.equals(callback)){callback=null;reading=false;web.evaluateJavascript(code,null);}
         });}
     }
     public class Bridge{
@@ -128,8 +158,24 @@ public class BoardActivity extends Activity {
             String[] names=projects.list();
             java.util.Set<String> seen=new java.util.TreeSet<>();
             if(names!=null)for(String name:names)if(name.matches("[a-f0-9-]{36}\\.json(\\.bak)?"))seen.add(name.substring(0,36));
-            for(String id:seen){try{String title=new JSONObject(read(id)).getString("title");arr.put(new JSONArray().put(id).put(title));}
-                catch(Exception e){arr.put(new JSONArray().put(id).put("복구 필요 · "+id.substring(0,8)));}}
+            java.util.List<String> sorted=new java.util.ArrayList<>(seen);
+            sorted.sort((a,b)->Long.compare(project(b).getBaseFile().lastModified(),project(a).getBaseFile().lastModified()));
+            for(String id:sorted){try{
+                JSONObject doc=new JSONObject(read(id));
+                JSONArray shots=doc.getJSONArray("shots");
+                int total=shots.length(),done=0;
+                for(int i=0;i<total;i++){
+                    JSONObject row=shots.getJSONObject(i);
+                    JSONArray chars=row.optJSONArray("characters");
+                    if(chars==null){if(!row.optString("prompt").trim().isEmpty())done++;continue;}
+                    for(int j=0;j<chars.length();j++){
+                        if(!chars.optString(j).trim().isEmpty()){done++;break;}
+                    }
+                }
+                String status=total>0&&done==total?"완료":done>0?"미완성":doc.optJSONObject("gpt_request")!=null?"GPT 응답 대기":"기획 중";
+                arr.put(new JSONArray().put(id).put(doc.getString("title")).put((total>0?done+"/"+total+" · ":"")+status)
+                    .put(doc.optString("mvPlan","")).put(doc.optString("family","")).put(doc.optJSONObject("gpt_request")==null?"":doc.getJSONObject("gpt_request").optString("key","")));
+            }catch(Exception e){arr.put(new JSONArray().put(id).put("복구 필요 · "+id.substring(0,8)));}}
             return arr.toString();
         }
         @JavascriptInterface public String read(String id){try{return new String(project(id).readFully(),StandardCharsets.UTF_8);}catch(Exception e){return "";}}

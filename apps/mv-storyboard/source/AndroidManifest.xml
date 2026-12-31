@@ -1,10 +1,23 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.stockyandere.mvstoryboard" android:versionCode="17" android:versionName="1.5.8">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.stockyandere.mvstoryboard" android:versionCode="18" android:versionName="1.6.0">
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
  <queries><package android:name="com.example.novelaiaccount.r"/></queries>
- <application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:label="MV Storyboard 1.5.8" android:usesCleartextTraffic="false" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar">
-  <activity android:name=".BoardActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+ <application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:label="MV Storyboard 1.6.0" android:usesCleartextTraffic="false" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar">
+  <activity android:name=".BoardActivity" android:launchMode="singleTask" android:exported="true" android:windowSoftInputMode="adjustResize">
    <intent-filter><action android:name="com.stockyandere.mvstoryboard.IMPORT_DIRECTION"/><category android:name="android.intent.category.DEFAULT"/><data android:scheme="content" android:host="io.github.stockyandere.mvtool.updates" android:mimeType="application/json"/></intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.VIEW"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <data android:scheme="content" android:mimeType="application/json"/>
+    <data android:mimeType="text/json"/>
+   </intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.SEND"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <data android:mimeType="application/json"/>
+    <data android:mimeType="text/json"/>
+    <data android:mimeType="application/octet-stream"/>
+   </intent-filter>
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>
   <provider android:name=".TransferProvider" android:authorities="com.stockyandere.mvstoryboard.transfer" android:exported="false" android:grantUriPermissions="true"/>

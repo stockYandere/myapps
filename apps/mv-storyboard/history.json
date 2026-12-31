@@ -2,6 +2,18 @@
   {
     "app": "mv-storyboard",
     "packageName": "com.stockyandere.mvstoryboard",
+    "versionCode": 18,
+    "versionName": "1.6.0",
+    "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.6.0.apk",
+    "sha256": "d5160585270bf7df605dfde5ec1e5049eb970a59e0e19c8da1697b4295a62daa",
+    "size": 74931,
+    "minSdk": 26,
+    "publishedAt": "2026-12-31T19:27:48Z",
+    "notes": "GPT JSON을 열거나 공유하면 요청 코드로 원래 기획을 찾아 그림별로 적용합니다. 프로젝트별 작성 진행률과 Pocket 바로 보내기, 연출 변경 시 이전 버전 보존과 프롬프트 연결, 불확실한 그림 선택, 누락만 요청을 추가했습니다."
+  },
+  {
+    "app": "mv-storyboard",
+    "packageName": "com.stockyandere.mvstoryboard",
     "versionCode": 17,
     "versionName": "1.5.8",
     "apkUrl": "https://raw.githubusercontent.com/stockYandere/myapps/main/apps/mv-storyboard/MV-Storyboard-1.5.8.apk",
